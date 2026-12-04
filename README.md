@@ -8,14 +8,16 @@ A clean, readable, zero-dependency static HTML/CSS/JS portfolio featuring a **ho
 portfolio/
 ├── index.html          # Home overview: hero cutout, project slider, skills, awards & contact
 ├── projects.html       # Dedicated full archive of all 16 projects with search & filters
+├── transcripts.html    # Official Degree (UiTM) & Diploma (Politeknik Mersing) PDF transcripts
 ├── styles.css          # High-contrast subtle-glass design system (Dark & Light modes)
 ├── data.js             # Structured profile, AKJ & awards, competencies, tech stacks & 16 projects
-├── app.js              # Shared interactive slider, filters, detail modal & lightbox
+├── app.js              # Shared interactive slider, filters, PDF switcher, detail modal & lightbox
 ├── README.md           # Deployment guide (this file)
 └── assets/
     ├── profile/        # Background-removed hero & convocation cutouts
     ├── projects/       # Verified, properly cropped screenshots across all 16 projects
-    └── resume/         # Downloadable MUHAMMAD_SUHAIL_AZMAN_RESUME.pdf & .docx
+    ├── resume/         # Downloadable 2-page MUHAMMAD_SUHAIL_AZMAN_RESUME.pdf & .docx
+    └── transcripts/    # Official DEGREE_TRANSKRIP_UITM.pdf & DIPLOMA_TRANSKRIP_PMJ.pdf
 ```
 
 ## Live Site

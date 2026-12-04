@@ -194,6 +194,7 @@
     let searchQ = "";
     let visible = [];
     const counterEl = $("#projCounter");
+    const dotsEl = $("#projectDots");
 
     function updateCounter() {
       if (!counterEl || !sliderEl) return;
@@ -201,6 +202,7 @@
       const step = sliderEl.firstElementChild ? sliderEl.firstElementChild.offsetWidth + 20 : 400;
       const idx = Math.min(visible.length - 1, Math.max(0, Math.round(sliderEl.scrollLeft / step)));
       counterEl.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(visible.length).padStart(2, "0")}`;
+      if (dotsEl) $$(".slider-dot", dotsEl).forEach((d, i) => d.classList.toggle("active", i === idx));
     }
 
     function renderProjects() {
@@ -234,6 +236,17 @@
       );
 
       if (sliderEl) {
+        if (dotsEl) {
+          dotsEl.innerHTML = visible
+            .map((_, i) => `<button class="slider-dot ${i === 0 ? "active" : ""}" data-di="${i}" aria-label="Slide ${i + 1}"></button>`)
+            .join("");
+          $$(".slider-dot", dotsEl).forEach((d) =>
+            d.addEventListener("click", () => {
+              const step = sliderEl.firstElementChild ? sliderEl.firstElementChild.offsetWidth + 20 : 400;
+              sliderEl.scrollTo({ left: Number(d.dataset.di) * step, behavior: "smooth" });
+            })
+          );
+        }
         sliderEl.scrollLeft = 0;
         updateCounter();
       }
@@ -391,6 +404,41 @@
       catch { toast(val); }
     })
   );
+
+  // ── TRANSCRIPTS PDF SWITCHER (transcripts.html) ──
+  const pdfFrame = $("#pdfFrame");
+  if (pdfFrame) {
+    const docs = {
+      degree: {
+        title: "Degree Mini Transcript — UiTM Kampus Arau (CGPA 3.50)",
+        src: "assets/transcripts/DEGREE_TRANSKRIP_UITM.pdf",
+      },
+      diploma: {
+        title: "Diploma Academic Transcript — Politeknik Mersing (CGPA 3.61)",
+        src: "assets/transcripts/DIPLOMA_TRANSKRIP_PMJ.pdf",
+      },
+    };
+    function selectTranscript(key) {
+      const doc = docs[key];
+      if (!doc) return;
+      pdfFrame.src = `${doc.src}#view=FitH`;
+      if ($("#pdfTitle")) $("#pdfTitle").textContent = doc.title;
+      if ($("#pdfOpenLink")) $("#pdfOpenLink").href = doc.src;
+      $$("[data-tcard]").forEach((c) => c.classList.toggle("active", c.dataset.tcard === key));
+      $$(".pdf-toolbar [data-view-pdf]").forEach((b) => b.classList.toggle("active", b.dataset.viewPdf === key));
+      $$(".t-card [data-view-pdf]").forEach((b) => {
+        const active = b.dataset.viewPdf === key;
+        b.classList.toggle("btn-primary", active);
+        b.classList.toggle("btn-outline", !active);
+      });
+    }
+    $$("[data-view-pdf]").forEach((b) =>
+      b.addEventListener("click", () => {
+        selectTranscript(b.dataset.viewPdf);
+        pdfFrame.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      })
+    );
+  }
 
   // ── ACTIVE NAV SCROLL SPY (index.html only) ──
   if (document.body.dataset.page === "home") {

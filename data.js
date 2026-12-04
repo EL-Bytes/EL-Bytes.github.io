@@ -9,8 +9,7 @@ const PORTFOLIO_DATA = {
     subline: "Final-year Netcentric Computing student at UiTM Arau (CGPA 3.50, 3× Dean's List) & Diploma in IT (Information Security) AKJ Awardee (CGPA 3.61). I build real-world ML honeypots, SOC/SIEM pipelines, enterprise Cisco networks, Laravel portals, mobile apps & ESP32 IoT systems.",
     availability: "Open for Industrial Training (CST688): 15 Mar – 18 Jun 2027",
     location: "Seremban, Negeri Sembilan, Malaysia",
-    phone: "019-3211400",
-    emailPrimary: "suhailenjoy26@yahoo.com",
+    emailPrimary: "suhaaael@outlook.com",
     emailAcademic: "2024528281@student.uitm.edu.my",
     github: "https://github.com/EL-Bytes",
     liveFyp: "https://falsedoor.dev",
@@ -207,9 +206,9 @@ const PORTFOLIO_DATA = {
       items: ["FastAPI", "Uvicorn", "WebSockets / SSE", "Laravel MVC", "Blade & AdminLTE", "Eloquent Migrations", "Composer", "Node.js", "PWA / Service Worker", "Android Studio", "Flutter SDK", "Google Maps SDK", "Glide", "Chart.js", "Telegram Bot API"],
     },
     {
-      category: "Networking, Cloud & IoT",
+      category: "Networking, Cloud & DevOps",
       key: "infra",
-      items: ["Cisco Packet Tracer", "GNS3 (VM & VPCS)", "Cisco Firepower 1010", "Catalyst 3650 / 2960-X", "Cloudflare Tunnel", "Cloudflare Pages", "Netlify", "Nginx", "Apache2", "OpenSSH", "systemd", "Git & GitHub", "ESP32", "DHT11 / Rain / Servo", "Tinkercad", "PuTTY"],
+      items: ["Cisco Packet Tracer", "GNS3", "PuTTY", "Cloudflare Tunnel", "Cloudflare Pages", "Netlify", "Nginx", "Apache2", "OpenSSH", "systemd", "Netplan", "Git", "GitHub", "Arduino IDE", "Tinkercad", "Visual Studio Code", "draw.io", "Chrome Web Scraper"],
     },
     {
       category: "OS & Databases",

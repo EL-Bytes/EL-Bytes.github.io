@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Transcripts — Muhammad Suhail Azman</title>
+  <meta name="description" content="Official Degree (UiTM Arau, CGPA 3.50, 3× Dean's List) and Diploma (Politeknik Mersing, CGPA 3.61, AKJ) academic transcripts of Muhammad Suhail Azman." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="transcripts">
+  <!-- Floating Minimal Glass Navbar -->
+  <div class="nav-wrap">
+    <header class="navbar">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">MS</span>
+        <span>Suhail Azman</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="transcripts.html" class="active">Transcripts</a>
+        <a href="index.html#competencies">Competencies</a>
+        <a href="index.html#awards">Awards</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="assets/resume/MUHAMMAD_SUHAIL_AZMAN_RESUME.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Resume PDF</a>
+        <button class="icon-btn" id="themeToggle" aria-label="Switch color theme" title="Toggle theme">☀</button>
+        <button class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <div class="page-intro">
+      <div class="container">
+        <a href="index.html" class="back-link">← Back to portfolio</a>
+        <div class="kicker">Academic Records &amp; Verification</div>
+        <h1>Academic Transcripts</h1>
+        <p class="section-desc">Official Bachelor's Degree mini transcript (UiTM Arau) and Diploma academic transcript (Politeknik Mersing). Preview directly below or open/download the PDFs.</p>
+      </div>
+    </div>
+
+    <section style="padding-top:36px">
+      <div class="container">
+        <!-- Quick Selection Cards for Degree & Diploma -->
+        <div class="transcript-cards">
+          <article class="t-card frost active" data-tcard="degree">
+            <div class="t-card-top">
+              <span class="kicker" style="margin:0">Bachelor's Degree · 2024 – 2027</span>
+              <span class="exp-badge" style="margin:0">CGPA 3.50</span>
+            </div>
+            <h2>Bachelor of Computer Science (Hons.) Netcentric Computing (CDCS251)</h2>
+            <div class="t-org">Universiti Teknologi MARA (UiTM), Kampus Arau, Perlis</div>
+            <p>Academic Mini Transcript (Semesters 1–5 completed, 92 credits obtained). Three consecutive Dean's List distinctions across Semesters 3, 4 &amp; 5.</p>
+            <div class="t-stats">
+              <span class="tag">3× Dean's List (AD)</span>
+              <span class="tag">Sem 5 GPA: 3.76</span>
+              <span class="tag">Dated 13 Nov 2026</span>
+            </div>
+            <div class="t-actions">
+              <button class="btn btn-primary btn-sm" data-view-pdf="degree">Preview Below</button>
+              <a href="assets/transcripts/DEGREE_TRANSKRIP_UITM.pdf" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Open PDF ↗</a>
+              <a href="assets/transcripts/DEGREE_TRANSKRIP_UITM.pdf" download class="btn btn-outline btn-sm">Download ↓</a>
+            </div>
+          </article>
+
+          <article class="t-card frost" data-tcard="diploma">
+            <div class="t-card-top">
+              <span class="kicker" style="margin:0">Diploma · 2020 – 2023</span>
+              <span class="exp-badge" style="margin:0">CGPA 3.61</span>
+            </div>
+            <h2>Diploma in Information Technology (Digital Technology)</h2>
+            <div class="t-org">Politeknik Mersing, Johor (MQA/FA7659)</div>
+            <p>Official Academic Transcript (92/92 credits completed). Awarded Anugerah Ketua Jabatan (AKJ), 4.00 Perfect GPA in Semester 2, and Industrial Training Distinction.</p>
+            <div class="t-stats">
+              <span class="tag">Anugerah Ketua Jabatan (AKJ)</span>
+              <span class="tag">Sem 2 GPA: 4.00</span>
+              <span class="tag">Internship: DISTINCTION</span>
+            </div>
+            <div class="t-actions">
+              <button class="btn btn-outline btn-sm" data-view-pdf="diploma">Preview Below</button>
+              <a href="assets/transcripts/DIPLOMA_TRANSKRIP_PMJ.pdf" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Open PDF ↗</a>
+              <a href="assets/transcripts/DIPLOMA_TRANSKRIP_PMJ.pdf" download class="btn btn-outline btn-sm">Download ↓</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Embedded PDF Previewer -->
+        <div class="pdf-panel frost">
+          <div class="pdf-toolbar">
+            <div>
+              <div class="kicker" style="margin:0 0 2px">Document Preview</div>
+              <strong id="pdfTitle">Degree Mini Transcript — UiTM Kampus Arau (CGPA 3.50)</strong>
+            </div>
+            <div class="filter-group">
+              <button class="tab-btn active" data-view-pdf="degree">Degree PDF</button>
+              <button class="tab-btn" data-view-pdf="diploma">Diploma PDF</button>
+              <a id="pdfOpenLink" href="assets/transcripts/DEGREE_TRANSKRIP_UITM.pdf" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Open Full Screen ↗</a>
+            </div>
+          </div>
+          <div class="pdf-mobile-hint">Viewing on mobile? Tap <strong>Open Full Screen ↗</strong> or <strong>Download ↓</strong> above for native pinch-to-zoom.</div>
+          <iframe
+            id="pdfFrame"
+            class="pdf-frame"
+            src="assets/transcripts/DEGREE_TRANSKRIP_UITM.pdf#view=FitH"
+            title="Academic Transcript PDF Viewer"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Muhammad Suhail Azman · Seremban, Negeri Sembilan, Malaysia</span>
+      <a href="index.html" class="link-subtle">← Return to home</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
