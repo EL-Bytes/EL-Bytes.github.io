@@ -11,18 +11,19 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="home">
-  <!-- Floating Minimal Glass Navbar -->
-  <div class="nav-wrap">
+  <!-- Floating Interactive Capsule Navbar -->
+  <div class="nav-wrap" id="navWrap">
     <header class="navbar">
       <a href="#top" class="brand">
-        <span class="brand-mark">MS</span>
+        <span class="brand-mark">MS<span class="brand-live-dot" title="Open for Industrial Training"></span></span>
         <span>Suhail Azman</span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <span class="nav-pill-bg" id="navPillBg" aria-hidden="true"></span>
         <a href="#projects">Projects</a>
-        <a href="#competencies">Competencies</a>
-        <a href="#tech-stack">Tech Stack</a>
+        <a href="#competencies">Skills</a>
+        <a href="#tech-stack">Stack</a>
         <a href="#awards">Awards</a>
         <a href="#experience">Experience</a>
         <a href="transcripts.html">Transcripts</a>
@@ -30,57 +31,63 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="assets/resume/MUHAMMAD_SUHAIL_AZMAN_RESUME.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Resume PDF</a>
-        <button class="icon-btn" id="themeToggle" aria-label="Switch color theme" title="Toggle theme">☀</button>
-        <button class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Toggle menu">☰</button>
+        <a href="assets/resume/MUHAMMAD_SUHAIL_AZMAN_RESUME.pdf?v=2" target="_blank" rel="noopener" class="btn btn-primary btn-sm nav-resume-btn">Resume PDF ↗</a>
+        <button class="icon-btn" id="themeToggle" aria-label="Switch color theme" title="Toggle theme"></button>
+        <button class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+          <span class="hamburger"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+
+      <div class="nav-progress-track" aria-hidden="true">
+        <div class="nav-progress-bar" id="navProgressBar"></div>
       </div>
     </header>
   </div>
 
   <main id="top">
-    <!-- Hero Introduction -->
+    <!-- Hero Introduction: Hi I'm Name -> Portrait Cutout -> 2 CGPA & Past Projects -> Bio & Actions -->
     <section class="hero">
       <div class="container">
-        <div class="hero-inner">
-          <div class="hero-copy">
-            <div class="status-line">
-              <span class="status-dot"></span>
-              <span id="heroAvail"></span>
-            </div>
-            <p class="hero-kicker">Hello, I'm</p>
-            <h1>Muhammad Suhail Azman</h1>
-            <p class="hero-role" id="heroRole"></p>
-            <p class="hero-bio" id="heroBio"></p>
+        <div class="hero-stack">
+          <div class="status-line">
+            <span class="status-dot"></span>
+            <span id="heroAvail"></span>
+          </div>
+          <p class="hero-kicker">Hi, I'm</p>
+          <h1>MUHAMMAD SUHAIL AZMAN</h1>
+          <p class="hero-role" id="heroRole"></p>
 
-            <div class="hero-actions">
-              <a href="projects.html" class="btn btn-primary">Explore All 16 Projects →</a>
-              <a href="https://falsedoor.dev" target="_blank" rel="noopener" class="btn btn-outline">falsedoor.dev ↗</a>
-              <a href="https://github.com/EL-Bytes" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
-              <a href="assets/resume/MUHAMMAD_SUHAIL_AZMAN_RESUME.docx" download class="btn btn-outline">Resume DOCX</a>
-            </div>
+          <!-- Portrait directly below Hi I'm MUHAMMAD SUHAIL AZMAN -->
+          <div class="hero-portrait-stage">
+            <img src="assets/profile/hero_cutout.png" alt="Muhammad Suhail Azman" class="hero-portrait-img" />
+          </div>
 
-            <div class="hero-meta-strip">
-              <div class="meta-item">
-                <strong>3.50</strong>
-                <span>UiTM CGPA</span>
-                <small>3× Dean's List</small>
-              </div>
-              <div class="meta-item">
-                <strong>3.61</strong>
-                <span>Diploma CGPA</span>
-                <small>AKJ Awardee</small>
-              </div>
-              <div class="meta-item">
-                <strong>16</strong>
-                <span>Past Projects</span>
-                <small>Verified Screenshots</small>
-              </div>
+          <!-- 2 CGPA + Total Past Projects directly below the portrait -->
+          <div class="hero-meta-strip">
+            <div class="meta-item">
+              <strong>3.50</strong>
+              <span>UiTM Degree CGPA</span>
+              <small>3× Dean's List</small>
+            </div>
+            <div class="meta-item">
+              <strong>3.61</strong>
+              <span>Diploma CGPA</span>
+              <small>AKJ Awardee</small>
+            </div>
+            <div class="meta-item">
+              <strong>16</strong>
+              <span>Past Projects</span>
+              <small>Verified Screenshots</small>
             </div>
           </div>
 
-          <!-- Open Studio Portrait Cutout (No cramped box) -->
-          <div class="hero-portrait-col">
-            <img src="assets/profile/hero_cutout.png" alt="Muhammad Suhail Azman" class="hero-portrait-img" />
+          <p class="hero-bio" id="heroBio"></p>
+
+          <div class="hero-actions">
+            <a href="projects.html" class="btn btn-primary">Explore All 16 Projects →</a>
+            <a href="https://falsedoor.dev" target="_blank" rel="noopener" class="btn btn-outline">falsedoor.dev ↗</a>
+            <a href="https://github.com/EL-Bytes" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
+            <a href="assets/resume/MUHAMMAD_SUHAIL_AZMAN_RESUME.docx?v=2" download class="btn btn-outline">Resume DOCX</a>
           </div>
         </div>
       </div>
@@ -202,13 +209,13 @@
           <div>
             <div class="kicker">06 / Contact</div>
             <h2>Let's Talk</h2>
-            <p>Available for UiTM Industrial Training (CST688: 15 March – 18 June 2027) and opportunities in Cybersecurity, SOC/SIEM, Networking, and Full-Stack Development.</p>
+            <p>Available for UiTM Industrial Training (CST688: 10 February – 18 June 2027, early start available) and opportunities in Cybersecurity, SOC/SIEM, Networking, and Full-Stack Development.</p>
           </div>
           <div class="contact-actions">
             <button class="btn btn-primary" data-copy="suhaaael@outlook.com">Copy Email</button>
             <button class="btn btn-outline" data-copy="2024528281@student.uitm.edu.my">UiTM Email</button>
             <a href="https://github.com/EL-Bytes" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
-            <a href="assets/resume/MUHAMMAD_SUHAIL_AZMAN_RESUME.pdf" target="_blank" rel="noopener" class="btn btn-outline">Resume PDF</a>
+            <a href="assets/resume/MUHAMMAD_SUHAIL_AZMAN_RESUME.pdf?v=2" target="_blank" rel="noopener" class="btn btn-outline">Resume PDF</a>
           </div>
         </div>
       </div>

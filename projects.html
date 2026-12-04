@@ -11,28 +11,35 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="projects">
-  <!-- Floating Minimal Glass Navbar -->
-  <div class="nav-wrap">
+  <!-- Floating Interactive Capsule Navbar -->
+  <div class="nav-wrap" id="navWrap">
     <header class="navbar">
       <a href="index.html" class="brand">
-        <span class="brand-mark">MS</span>
+        <span class="brand-mark">MS<span class="brand-live-dot" title="Open for Industrial Training"></span></span>
         <span>Suhail Azman</span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <span class="nav-pill-bg" id="navPillBg" aria-hidden="true"></span>
         <a href="index.html">Home</a>
         <a href="projects.html" class="active">Projects</a>
         <a href="transcripts.html">Transcripts</a>
-        <a href="index.html#competencies">Competencies</a>
+        <a href="index.html#competencies">Skills</a>
         <a href="index.html#awards">Awards</a>
         <a href="index.html#experience">Experience</a>
         <a href="index.html#contact">Contact</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="assets/resume/MUHAMMAD_SUHAIL_AZMAN_RESUME.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Resume PDF</a>
-        <button class="icon-btn" id="themeToggle" aria-label="Switch color theme" title="Toggle theme">☀</button>
-        <button class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Toggle menu">☰</button>
+        <a href="assets/resume/MUHAMMAD_SUHAIL_AZMAN_RESUME.pdf?v=2" target="_blank" rel="noopener" class="btn btn-primary btn-sm nav-resume-btn">Resume PDF ↗</a>
+        <button class="icon-btn" id="themeToggle" aria-label="Switch color theme" title="Toggle theme"></button>
+        <button class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+          <span class="hamburger"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+
+      <div class="nav-progress-track" aria-hidden="true">
+        <div class="nav-progress-bar" id="navProgressBar"></div>
       </div>
     </header>
   </div>

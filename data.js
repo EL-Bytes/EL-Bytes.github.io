@@ -7,7 +7,7 @@ const PORTFOLIO_DATA = {
     brand: "SUHAIL.DEV",
     headline: "Cybersecurity, Network & Full-Stack Engineer",
     subline: "Final-year Netcentric Computing student at UiTM Arau (CGPA 3.50, 3× Dean's List) & Diploma in IT (Information Security) AKJ Awardee (CGPA 3.61). I build real-world ML honeypots, SOC/SIEM pipelines, enterprise Cisco networks, Laravel portals, mobile apps & ESP32 IoT systems.",
-    availability: "Open for Industrial Training (CST688): 15 Mar – 18 Jun 2027",
+    availability: "Open for Industrial Training (CST688): 10 Feb – 18 Jun 2027",
     location: "Seremban, Negeri Sembilan, Malaysia",
     emailPrimary: "suhaaael@outlook.com",
     emailAcademic: "2024528281@student.uitm.edu.my",
@@ -755,7 +755,7 @@ const PORTFOLIO_DATA = {
       period: "2024 – 2027 (Expected)",
       result: "CGPA 3.50",
       badge: "3× Dean's List (Sem 3–5)",
-      details: "Sem GPAs: 3.37 → 3.21 → 3.63 (AD) → 3.56 (AD) → 3.76 (AD). Industrial Training (CST688): 15 Mar – 18 Jun 2027.",
+      details: "Sem GPAs: 3.37 → 3.21 → 3.63 (AD) → 3.56 (AD) → 3.76 (AD). Industrial Training (CST688): 10 Feb – 18 Jun 2027 (early start).",
       highlights: ["Netcentric Fundamentals (A+)", "Web App Security (A)", "Network Design (A)", "Back-End Tech (A)", "Front-End Tech (A)", "Operating Systems (A)", "Digital Forensics (A-)", "IoT & Mobile (A-)"],
     },
     {

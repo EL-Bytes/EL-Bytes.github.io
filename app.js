@@ -22,7 +22,10 @@
     toastT = setTimeout(() => t.classList.remove("show"), 2400);
   }
 
-  // ── THEME TOGGLE ──
+  // ── THEME TOGGLE (CRISP SVG SUN / MOON) ──
+  const SUN_SVG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+  const MOON_SVG = '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
   const themeBtn = $("#themeToggle");
   const initTheme =
     document.documentElement.getAttribute("data-theme") ||
@@ -30,22 +33,69 @@
     "dark";
   document.documentElement.setAttribute("data-theme", initTheme);
   if (themeBtn) {
-    themeBtn.textContent = initTheme === "light" ? "☾" : "☀";
+    themeBtn.innerHTML = initTheme === "light" ? MOON_SVG : SUN_SVG;
     themeBtn.addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem("msa_theme", next);
-      themeBtn.textContent = next === "light" ? "☾" : "☀";
+      themeBtn.innerHTML = next === "light" ? MOON_SVG : SUN_SVG;
     });
   }
 
-  // ── MOBILE NAV ──
+  // ── INTERACTIVE FLOATING NAVBAR (SLIDING PILL + PROGRESS BAR + MOBILE HAMBURGER) ──
+  const navWrap = $("#navWrap");
   const navLinks = $("#navLinks");
+  const navPillBg = $("#navPillBg");
+  const navProgressBar = $("#navProgressBar");
   const mobileToggle = $("#mobileToggle");
-  if (mobileToggle && navLinks) {
-    mobileToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
-    $$("a", navLinks).forEach((a) => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+  function moveNavPill(el) {
+    if (!navPillBg || !navLinks || window.innerWidth <= 960) return;
+    if (!el) { navPillBg.style.opacity = "0"; return; }
+    navPillBg.style.opacity = "1";
+    navPillBg.style.width = `${el.offsetWidth}px`;
+    navPillBg.style.transform = `translateX(${el.offsetLeft - 4}px)`;
   }
+
+  if (navLinks) {
+    const anchors = $$("a", navLinks);
+    anchors.forEach((a) => {
+      a.addEventListener("mouseenter", () => moveNavPill(a));
+      a.addEventListener("focus", () => moveNavPill(a));
+      a.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        mobileToggle?.classList.remove("open");
+      });
+    });
+    navLinks.addEventListener("mouseleave", () => moveNavPill($("a.active", navLinks)));
+    window.addEventListener("resize", () => moveNavPill($("a.active", navLinks)));
+    requestAnimationFrame(() => moveNavPill($("a.active", navLinks)));
+  }
+
+  if (mobileToggle && navLinks) {
+    mobileToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      mobileToggle.classList.toggle("open", open);
+    });
+    document.addEventListener("click", (e) => {
+      if (navLinks.classList.contains("open") && !navLinks.contains(e.target) && !mobileToggle.contains(e.target)) {
+        navLinks.classList.remove("open");
+        mobileToggle.classList.remove("open");
+      }
+    });
+  }
+
+  function updateScrollBar() {
+    const y = window.scrollY;
+    navWrap?.classList.toggle("scrolled", y > 16);
+    if (navProgressBar) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0;
+      navProgressBar.style.width = `${pct}%`;
+    }
+  }
+  window.addEventListener("scroll", () => window.requestAnimationFrame(updateScrollBar), { passive: true });
+  updateScrollBar();
 
   // ── HERO HYDRATION (index.html) ──
   if ($("#heroAvail")) $("#heroAvail").textContent = D.profile.availability;
@@ -448,7 +498,11 @@
       entries.forEach((en) => {
         if (en.isIntersecting) {
           linkMap.forEach((a) => a.classList.remove("active"));
-          linkMap.get(en.target.id)?.classList.add("active");
+          const activeLink = linkMap.get(en.target.id);
+          if (activeLink) {
+            activeLink.classList.add("active");
+            moveNavPill(activeLink);
+          }
         }
       });
     }, { rootMargin: "-25% 0px -65% 0px" });
