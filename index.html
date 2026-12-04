@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Suhail Azman — Portfolio</title>
+  <meta name="description" content="Portfolio of Muhammad Suhail Azman — Netcentric Computing student at UiTM Arau (3× Dean's List) &amp; Politeknik Mersing AKJ Awardee. Cybersecurity, Networking, Full-Stack Web, Mobile &amp; IoT." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home">
+  <!-- Floating Minimal Glass Navbar -->
+  <div class="nav-wrap">
+    <header class="navbar">
+      <a href="#top" class="brand">
+        <span class="brand-mark">MS</span>
+        <span>Suhail Azman</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
+        <a href="#competencies">Competencies</a>
+        <a href="#tech-stack">Tech Stack</a>
+        <a href="#awards">Awards</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="assets/resume/MUHAMMAD_SUHAIL_AZMAN_RESUME.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Resume PDF</a>
+        <button class="icon-btn" id="themeToggle" aria-label="Switch color theme" title="Toggle theme">☀</button>
+        <button class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </header>
+  </div>
+
+  <main id="top">
+    <!-- Hero Introduction -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <div class="status-line">
+              <span class="status-dot"></span>
+              <span id="heroAvail"></span>
+            </div>
+            <p class="hero-kicker">Hello, I'm</p>
+            <h1>Muhammad Suhail Azman</h1>
+            <p class="hero-role" id="heroRole"></p>
+            <p class="hero-bio" id="heroBio"></p>
+
+            <div class="hero-actions">
+              <a href="projects.html" class="btn btn-primary">Explore All 16 Projects →</a>
+              <a href="https://falsedoor.dev" target="_blank" rel="noopener" class="btn btn-outline">falsedoor.dev ↗</a>
+              <a href="https://github.com/EL-Bytes" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
+              <a href="assets/resume/MUHAMMAD_SUHAIL_AZMAN_RESUME.docx" download class="btn btn-outline">Resume DOCX</a>
+            </div>
+
+            <div class="hero-meta-strip">
+              <div class="meta-item">
+                <strong>3.50</strong>
+                <span>UiTM CGPA</span>
+                <small>3× Dean's List</small>
+              </div>
+              <div class="meta-item">
+                <strong>3.61</strong>
+                <span>Diploma CGPA</span>
+                <small>AKJ Awardee</small>
+              </div>
+              <div class="meta-item">
+                <strong>16</strong>
+                <span>Past Projects</span>
+                <small>Verified Screenshots</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Open Studio Portrait Cutout (No cramped box) -->
+          <div class="hero-portrait-col">
+            <img src="assets/profile/hero_cutout.png" alt="Muhammad Suhail Azman" class="hero-portrait-img" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. Selected Projects Horizontal Slider -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="kicker">01 / Selected Work</div>
+            <h2 class="section-title">Past Projects</h2>
+            <p class="section-desc">Slide through all 16 academic, security, web, mobile, and IoT builds, or open the full projects page.</p>
+          </div>
+          <div class="slider-controls">
+            <button class="icon-btn" id="projPrev" aria-label="Previous project">‹</button>
+            <span class="counter-label" id="projCounter">01 / 16</span>
+            <button class="icon-btn" id="projNext" aria-label="Next project">›</button>
+            <a href="projects.html" class="btn btn-outline btn-sm">All Projects ↗</a>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="filter-group" id="projectFilters"></div>
+        </div>
+
+        <div class="project-slider" id="projectSlider"></div>
+      </div>
+    </section>
+
+    <!-- 02. Key Competencies -->
+    <section id="competencies">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="kicker">02 / Capabilities</div>
+            <h2 class="section-title">Key Competencies</h2>
+            <p class="section-desc">Seven core engineering domains developed through hands-on labs, live deployments, and team leadership.</p>
+          </div>
+        </div>
+
+        <div class="comp-layout">
+          <div class="comp-nav" id="compNav"></div>
+          <div class="comp-detail frost" id="compDetail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Technology Stack -->
+    <section id="tech-stack">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="kicker">03 / Toolbox</div>
+            <h2 class="section-title">Technology Stack</h2>
+            <p class="section-desc">Filter by category to inspect languages, security tools, frameworks, infrastructure, and databases.</p>
+          </div>
+        </div>
+
+        <div class="stack-box frost">
+          <div class="filter-group" id="stackTabs"></div>
+          <div class="stack-items" id="stackItems"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Awards & Honours (AKJ + Dean's List) -->
+    <section id="awards">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="kicker">04 / Recognition</div>
+            <h2 class="section-title">Awards &amp; Honours</h2>
+            <p class="section-desc">Academic excellence from Politeknik Mersing (AKJ) through UiTM Arau (3× Dean's List) and industrial training.</p>
+          </div>
+        </div>
+
+        <div class="awards-layout">
+          <aside class="grad-card">
+            <div class="grad-frame">
+              <img src="assets/profile/grad_cutout.png" alt="Muhammad Suhail Azman at Politeknik Mersing convocation wearing PMJ medal" />
+            </div>
+            <div class="grad-caption">
+              <strong>Anugerah Ketua Jabatan (AKJ)</strong>
+              <span>Politeknik Mersing · Diploma CGPA 3.61</span>
+            </div>
+          </aside>
+
+          <div class="awards-list" id="awardsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Experience, Education & Languages -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="kicker">05 / Background</div>
+            <h2 class="section-title">Experience &amp; Education</h2>
+            <p class="section-desc">Work history, academic transcripts, and language proficiency.</p>
+          </div>
+        </div>
+
+        <div class="filter-group" id="journeyTabs">
+          <button class="tab-btn active" data-jtab="experience">Work &amp; Internship (3)</button>
+          <button class="tab-btn" data-jtab="education">Education (4)</button>
+          <button class="tab-btn" data-jtab="strengths">Languages &amp; Strengths</button>
+        </div>
+        <div id="journeyContent"></div>
+      </div>
+    </section>
+
+    <!-- 06. Contact (No Referees) -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card frost">
+          <div>
+            <div class="kicker">06 / Contact</div>
+            <h2>Let's Talk</h2>
+            <p>Available for UiTM Industrial Training (CST688: 15 March – 18 June 2027) and opportunities in Cybersecurity, SOC/SIEM, Networking, and Full-Stack Development.</p>
+          </div>
+          <div class="contact-actions">
+            <button class="btn btn-primary" data-copy="suhailenjoy26@yahoo.com">Copy Email</button>
+            <button class="btn btn-outline" data-copy="2024528281@student.uitm.edu.my">UiTM Email</button>
+            <a href="tel:+60193211400" class="btn btn-outline">019-3211400</a>
+            <a href="https://github.com/EL-Bytes" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
+            <a href="assets/resume/MUHAMMAD_SUHAIL_AZMAN_RESUME.pdf" target="_blank" rel="noopener" class="btn btn-outline">Resume PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Muhammad Suhail Azman · Seremban, Negeri Sembilan, Malaysia</span>
+      <a href="projects.html" class="link-subtle">Browse all 16 projects →</a>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div class="kicker" id="modalMeta" style="margin-bottom:2px"></div>
+          <h3 id="modalTitle"></h3>
+        </div>
+        <button class="icon-btn" id="modalClose" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Image Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <img id="lbImg" src="" alt="" />
+    <div class="lightbox-cap" id="lbCaption"></div>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next">›</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

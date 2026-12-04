@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical Projects — Muhammad Suhail Azman</title>
+  <meta name="description" content="Complete archive of 16 cybersecurity, networking, full-stack web, mobile, IoT, and digital forensics projects by Muhammad Suhail Azman." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="projects">
+  <!-- Floating Minimal Glass Navbar -->
+  <div class="nav-wrap">
+    <header class="navbar">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">MS</span>
+        <span>Suhail Azman</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a href="index.html#competencies">Competencies</a>
+        <a href="index.html#awards">Awards</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="assets/resume/MUHAMMAD_SUHAIL_AZMAN_RESUME.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Resume PDF</a>
+        <button class="icon-btn" id="themeToggle" aria-label="Switch color theme" title="Toggle theme">☀</button>
+        <button class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <div class="page-intro">
+      <div class="container">
+        <a href="index.html" class="back-link">← Back to portfolio</a>
+        <div class="kicker">Systems, Security, Networks &amp; Software</div>
+        <h1>Technical Projects</h1>
+        <p class="section-desc">All 16 verified academic, security, networking, mobile, and IoT projects with real screenshots and technical documentation.</p>
+      </div>
+    </div>
+
+    <section style="padding-top:36px">
+      <div class="container">
+        <div class="controls-bar">
+          <div class="filter-group" id="projectFilters"></div>
+          <div class="search-box">
+            <input type="search" id="projectSearch" placeholder="Search Laravel, ESP32, Cisco, OWASP..." aria-label="Search projects" />
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Muhammad Suhail Azman · Seremban, Negeri Sembilan, Malaysia</span>
+      <a href="index.html" class="link-subtle">← Return to home</a>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div class="kicker" id="modalMeta" style="margin-bottom:2px"></div>
+          <h3 id="modalTitle"></h3>
+        </div>
+        <button class="icon-btn" id="modalClose" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Image Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <img id="lbImg" src="" alt="" />
+    <div class="lightbox-cap" id="lbCaption"></div>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next">›</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
