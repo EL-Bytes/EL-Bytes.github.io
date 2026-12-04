@@ -5,7 +5,7 @@ const PORTFOLIO_DATA = {
   profile: {
     name: "Muhammad Suhail Azman",
     brand: "SUHAIL.DEV",
-    headline: "Cybersecurity, Network & Full-Stack Engineer",
+    headline: "Netcentric Computing Student (UiTM) · Cybersecurity, Networking & Full-Stack",
     subline: "Final-year Netcentric Computing student at UiTM Arau (CGPA 3.50, 3× Dean's List) & Diploma in IT (Information Security) AKJ Awardee (CGPA 3.61). I build real-world ML honeypots, SOC/SIEM pipelines, enterprise Cisco networks, Laravel portals, mobile apps & ESP32 IoT systems.",
     availability: "Open for Industrial Training (CST688): 10 Feb – 18 Jun 2027",
     location: "Seremban, Negeri Sembilan, Malaysia",
