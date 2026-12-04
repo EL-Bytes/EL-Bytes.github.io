@@ -99,6 +99,7 @@
 
   // ── HERO HYDRATION (index.html) ──
   if ($("#heroAvail")) $("#heroAvail").textContent = D.profile.availability;
+  if ($("#heroAvailNote")) $("#heroAvailNote").textContent = D.profile.availabilityNote;
   if ($("#heroRole")) $("#heroRole").textContent = D.profile.headline;
   if ($("#heroBio")) $("#heroBio").textContent = D.profile.subline;
 

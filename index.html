@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body data-page="home">
   <!-- Floating Interactive Capsule Navbar -->
@@ -45,24 +45,37 @@
   </div>
 
   <main id="top">
-    <!-- Hero Introduction: Hi I'm Name -> Portrait Cutout -> 2 CGPA & Past Projects -> Bio & Actions -->
+    <!-- Hero: Desktop = Editorial 2-Col Split | Mobile = Name -> Portrait -> 2 CGPA & 16 Projects -> Bio -->
     <section class="hero">
       <div class="container">
-        <div class="hero-stack">
-          <div class="status-line">
-            <span class="status-dot"></span>
-            <span id="heroAvail"></span>
+        <div class="hero-grid">
+          <div class="hero-top">
+            <div class="avail-block">
+              <div class="status-line">
+                <span class="status-dot"></span>
+                <span id="heroAvail">Open for Industrial Training (CST688): 10 Feb – 18 Jun 2027</span>
+              </div>
+              <p class="avail-note" id="heroAvailNote">Note: Requesting an early start on 10 Feb 2027 (official UiTM schedule: 15 Mar – 18 Jun 2027).</p>
+            </div>
+            <p class="hero-kicker">Hi, I'm</p>
+            <h1>MUHAMMAD SUHAIL AZMAN</h1>
+            <p class="hero-role" id="heroRole">Netcentric Computing Student (UiTM) · Cybersecurity, Networking &amp; Full-Stack</p>
           </div>
-          <p class="hero-kicker">Hi, I'm</p>
-          <h1>MUHAMMAD SUHAIL AZMAN</h1>
-          <p class="hero-role" id="heroRole"></p>
 
-          <!-- Portrait directly below Hi I'm MUHAMMAD SUHAIL AZMAN -->
-          <div class="hero-portrait-stage">
+          <div class="hero-portrait">
             <img src="assets/profile/hero_cutout.png" alt="Muhammad Suhail Azman" class="hero-portrait-img" />
           </div>
 
-          <!-- 2 CGPA + Total Past Projects directly below the portrait -->
+          <div class="hero-bottom">
+            <p class="hero-bio" id="heroBio"></p>
+            <div class="hero-actions">
+              <a href="projects.html" class="btn btn-primary">Explore All 16 Projects →</a>
+              <a href="https://falsedoor.dev" target="_blank" rel="noopener" class="btn btn-outline">falsedoor.dev ↗</a>
+              <a href="https://github.com/EL-Bytes" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
+              <a href="assets/resume/MUHAMMAD_SUHAIL_AZMAN_RESUME.docx?v=2" download class="btn btn-outline">Resume DOCX</a>
+            </div>
+          </div>
+
           <div class="hero-meta-strip">
             <div class="meta-item">
               <strong>3.50</strong>
@@ -79,15 +92,6 @@
               <span>Past Projects</span>
               <small>Verified Screenshots</small>
             </div>
-          </div>
-
-          <p class="hero-bio" id="heroBio"></p>
-
-          <div class="hero-actions">
-            <a href="projects.html" class="btn btn-primary">Explore All 16 Projects →</a>
-            <a href="https://falsedoor.dev" target="_blank" rel="noopener" class="btn btn-outline">falsedoor.dev ↗</a>
-            <a href="https://github.com/EL-Bytes" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
-            <a href="assets/resume/MUHAMMAD_SUHAIL_AZMAN_RESUME.docx?v=2" download class="btn btn-outline">Resume DOCX</a>
           </div>
         </div>
       </div>
@@ -209,7 +213,7 @@
           <div>
             <div class="kicker">06 / Contact</div>
             <h2>Let's Talk</h2>
-            <p>Available for UiTM Industrial Training (CST688: 10 February – 18 June 2027, early start available) and opportunities in Cybersecurity, SOC/SIEM, Networking, and Full-Stack Development.</p>
+            <p>Open for UiTM Industrial Training (CST688): <strong>10 February – 18 June 2027</strong> <em>(requesting an early start prior to the official UiTM schedule of 15 March – 18 June 2027)</em>, as well as Cybersecurity, SOC/SIEM, Networking, and Full-Stack opportunities.</p>
           </div>
           <div class="contact-actions">
             <button class="btn btn-primary" data-copy="suhaaael@outlook.com">Copy Email</button>
@@ -258,7 +262,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

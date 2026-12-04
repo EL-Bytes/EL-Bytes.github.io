@@ -327,19 +327,72 @@ button { font-family: inherit; cursor: pointer; }
 
 .btn-sm { padding: 7px 13px; font-size: 0.82rem; border-radius: 8px; }
 
-/* ── HERO INTRODUCTION: NAME -> PORTRAIT CUTOUT -> STATS -> BIO & ACTIONS ── */
+/* ── HERO: DESKTOP 2-COL EDITORIAL SPLIT | MOBILE STACKED PORTRAIT-FIRST ── */
 .hero {
-  padding: 40px 0 54px;
+  padding: 46px 0 48px;
   border-bottom: 1px solid var(--border);
 }
 
-.hero-stack {
-  max-width: 780px;
-  margin: 0 auto;
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.24fr 0.76fr;
+  grid-template-areas:
+    "top      portrait"
+    "bottom   portrait"
+    "stats    stats";
+  column-gap: 44px;
+  row-gap: 0;
+  align-items: start;
+}
+
+.hero-top {
+  grid-area: top;
+  padding-top: 10px;
+}
+
+.hero-bottom {
+  grid-area: bottom;
+  padding-bottom: 24px;
+}
+
+.hero-portrait {
+  grid-area: portrait;
+  position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+  justify-content: center;
+  align-items: flex-end;
+  align-self: end;
+}
+
+.hero-portrait::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 320px;
+  bottom: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(122, 167, 232, 0.16), transparent 68%);
+  pointer-events: none;
+}
+
+[data-theme="light"] .hero-portrait::before {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.09), transparent 68%);
+}
+
+.hero-portrait-img {
+  position: relative;
+  z-index: 1;
+  height: 430px;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom center;
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.28));
+}
+
+.avail-block {
+  margin-bottom: 18px;
 }
 
 .status-line {
@@ -348,12 +401,11 @@ button { font-family: inherit; cursor: pointer; }
   gap: 8px;
   font-family: var(--font-mono);
   font-size: 0.77rem;
-  color: var(--text-body);
-  padding: 6px 14px;
+  color: var(--text);
+  padding: 6px 13px;
   border-radius: 999px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  margin-bottom: 18px;
+  border: 1px solid var(--border-strong);
 }
 
 .status-dot {
@@ -365,73 +417,56 @@ button { font-family: inherit; cursor: pointer; }
   box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
 }
 
+.avail-note {
+  font-size: 0.81rem;
+  color: var(--gold);
+  margin: 7px 0 0 2px;
+  line-height: 1.45;
+}
+
 .hero-kicker {
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 500;
   color: var(--text-muted);
-  margin: 0 0 6px;
+  margin: 0 0 4px;
 }
 
 .hero h1 {
-  font-size: clamp(2.1rem, 4.6vw, 3.45rem);
+  font-size: clamp(2.1rem, 4.1vw, 3.25rem);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.07;
   letter-spacing: -0.03em;
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   color: var(--text);
 }
 
 .hero-role {
-  font-size: clamp(1rem, 1.5vw, 1.16rem);
+  font-size: clamp(0.98rem, 1.4vw, 1.12rem);
   font-weight: 500;
   color: var(--accent);
-  margin: 0 0 18px;
+  margin: 0 0 16px;
 }
 
-/* Portrait directly below Hi I'm Muhammad Suhail Azman */
-.hero-portrait-stage {
-  position: relative;
+.hero-bio {
+  font-size: 0.96rem;
+  color: var(--text-body);
+  margin: 0 0 24px;
+  max-width: 600px;
+}
+
+.hero-actions {
   display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  width: 100%;
-  padding-top: 4px;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.hero-portrait-stage::before {
-  content: "";
-  position: absolute;
-  width: 340px;
-  height: 300px;
-  bottom: 14px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(122, 167, 232, 0.16), transparent 68%);
-  pointer-events: none;
-}
-
-[data-theme="light"] .hero-portrait-stage::before {
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.09), transparent 68%);
-}
-
-.hero-portrait-img {
-  position: relative;
-  z-index: 1;
-  height: 355px;
-  width: auto;
-  object-fit: contain;
-  object-position: bottom center;
-  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
-  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.28));
-}
-
-/* Directly below the image: 2 CGPA + Total Past Projects bar */
+/* Full-width frosted metrics bar on Desktop; sits directly beneath portrait on Mobile */
 .hero-meta-strip {
+  grid-area: stats;
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 680px;
-  margin: -10px auto 24px;
+  margin-top: -6px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border-radius: var(--radius);
@@ -444,9 +479,8 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .meta-item {
-  padding: 16px 14px;
+  padding: 16px 18px;
   text-align: center;
-  position: relative;
 }
 
 .meta-item + .meta-item {
@@ -455,7 +489,7 @@ button { font-family: inherit; cursor: pointer; }
 
 .meta-item strong {
   display: block;
-  font-size: clamp(1.3rem, 2.2vw, 1.55rem);
+  font-size: clamp(1.3rem, 2.1vw, 1.55rem);
   font-weight: 700;
   line-height: 1.1;
   color: var(--text);
@@ -463,7 +497,7 @@ button { font-family: inherit; cursor: pointer; }
 
 .meta-item span {
   display: block;
-  font-size: 0.82rem;
+  font-size: 0.83rem;
   font-weight: 600;
   color: var(--text-body);
   margin-top: 4px;
@@ -474,20 +508,6 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 0.74rem;
   color: var(--text-muted);
   margin-top: 2px;
-}
-
-.hero-bio {
-  font-size: 0.96rem;
-  color: var(--text-body);
-  margin: 0 auto 24px;
-  max-width: 640px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
 }
 
 /* ── SECTIONS ── */
@@ -1445,6 +1465,26 @@ footer {
 
 /* ── RESPONSIVE BREAKPOINTS ── */
 @media (max-width: 960px) {
+  .hero { padding: 28px 0 40px; }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "top"
+      "portrait"
+      "stats"
+      "bottom";
+    text-align: center;
+    justify-items: center;
+    row-gap: 0;
+  }
+  .hero-top { padding-top: 0; }
+  .avail-note { margin: 8px auto 0; max-width: 420px; }
+  .hero-portrait-img { height: 295px; }
+  .hero-portrait::before { width: 260px; height: 230px; }
+  .hero-meta-strip { margin: -10px 0 22px; max-width: 560px; }
+  .hero-bottom { padding-bottom: 0; width: 100%; }
+  .hero-bio { margin: 0 auto 20px; }
+  .hero-actions { justify-content: center; }
   .transcript-cards { grid-template-columns: 1fr; }
   .pdf-frame { height: 560px; }
   .nav-links {
@@ -1490,9 +1530,8 @@ footer {
 @media (max-width: 720px) {
   .container { padding: 0 16px; }
   section { padding: 44px 0; }
-  .hero { padding: 28px 0 40px; }
-  .hero-portrait-img { height: 290px; }
-  .hero-portrait-stage::before { width: 260px; height: 230px; }
+  .hero { padding: 24px 0 38px; }
+  .hero-portrait-img { height: 280px; }
   .meta-item { padding: 12px 8px; }
   .meta-item span { font-size: 0.76rem; }
   .meta-item small { font-size: 0.68rem; }
