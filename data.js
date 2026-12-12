@@ -6,7 +6,7 @@ const PORTFOLIO_DATA = {
     name: "Muhammad Suhail Azman",
     brand: "SUHAIL.DEV",
     headline: "Netcentric Computing Student (UiTM) · Cybersecurity, Networking & Full-Stack",
-    subline: "Final-year Netcentric Computing student at UiTM Arau (CGPA 3.50, 3× Dean's List) & Diploma in IT (Information Security) AKJ Awardee (CGPA 3.61). Building practical ML honeypots, SOC/SIEM pipelines, enterprise Cisco networks, Laravel portals, mobile apps & ESP32 IoT systems.",
+    subline: "Final-year Netcentric Computing student at UiTM Arau (Multiple Dean's Lists) & Diploma in IT (Information Security) AKJ Awardee. Building practical ML honeypots, SOC/SIEM pipelines, enterprise Cisco networks, Laravel portals, mobile apps & ESP32 IoT systems.",
     availability: "Open for Industrial Training (CST688): Starting 1 February 2027",
     availabilityNote: "Available to start Industrial Training on 1 February 2027 (requesting early start ahead of the official March schedule).",
     location: "Seremban, Negeri Sembilan, Malaysia",
@@ -19,7 +19,7 @@ const PORTFOLIO_DATA = {
     resumePdf: "assets/resume/MUHAMMAD_SUHAIL_AZMAN_RESUME.pdf",
     resumeDocx: "assets/resume/MUHAMMAD_SUHAIL_AZMAN_RESUME.docx",
     stats: [
-      { value: "3.50", label: "UiTM CGPA", note: "3× Dean's List" },
+      { value: "3.50", label: "UiTM CGPA", note: "Multiple Dean's Lists" },
       { value: "3.61", label: "Diploma CGPA", note: "AKJ + Distinction" },
       { value: "15", label: "Tech Projects", note: "Real Screenshots & Demos" },
       { value: "94.4%", label: "FYP ML CV", note: "100% Test Split" },
@@ -39,16 +39,16 @@ const PORTFOLIO_DATA = {
       title: "Anugerah Ketua Jabatan (AKJ)",
       org: "Politeknik Mersing, Johor • Diploma in IT (Digital Technology)",
       year: "2020 – 2023",
-      summary: "Awarded the Head of Department Academic Excellence Award for sustained high academic achievement across semesters (Sem 1: 3.59, Sem 2: 4.00 Perfect GPA, Sem 3: 3.87; Overall CGPA 3.61).",
+      summary: "Awarded the Head of Department Academic Excellence Award for sustained academic excellence (Overall CGPA 3.61).",
     },
     {
       badge: "DEGREE HONOUR",
       accent: "cyan",
       icon: "🎖️",
-      title: "3× Consecutive Anugerah Dekan (Dean's List)",
+      title: "Multiple Dean's Lists (Anugerah Dekan)",
       org: "Universiti Teknologi MARA (UiTM), Kampus Arau • CDCS251",
       year: "2025 – 2026",
-      summary: "Earned three consecutive Dean's List distinctions across Semester 3 (3.63), Semester 4 (3.56), and Semester 5 (3.76) with A+/A grades across core Netcentric & Security subjects.",
+      summary: "Earned multiple Dean's List distinctions during Bachelor of Computer Science (Hons.) Netcentric Computing with A+/A grades across core Netcentric & Security subjects.",
     },
     {
       badge: "INDUSTRY DISTINCTION",
@@ -723,8 +723,8 @@ const PORTFOLIO_DATA = {
       institution: "Universiti Teknologi MARA (UiTM), Kampus Arau, Perlis",
       period: "2024 – 2027 (Expected)",
       result: "CGPA 3.50",
-      badge: "3× Dean's List (Sem 3–5)",
-      details: "Sem GPAs: 3.37 → 3.21 → 3.63 (AD) → 3.56 (AD) → 3.76 (AD). Industrial Training (CST688): Starting 1 February 2027 (requesting early start ahead of the official March schedule).",
+      badge: "Multiple Dean's Lists",
+      details: "Industrial Training (CST688): Starting 1 February 2027 (requesting early start ahead of the official March schedule).",
       highlights: ["Netcentric Fundamentals (A+)", "Web App Security (A)", "Network Design (A)", "Back-End Tech (A)", "Front-End Tech (A)", "Operating Systems (A)", "Digital Forensics (A-)", "IoT & Mobile (A-)"],
     },
     {
@@ -733,7 +733,7 @@ const PORTFOLIO_DATA = {
       period: "2020 – Aug 2023",
       result: "CGPA 3.61",
       badge: "Anugerah Ketua Jabatan (AKJ) + Distinction",
-      details: "Earned Anugerah Ketua Jabatan (AKJ) with Sem 2 Perfect 4.00 GPA, Industrial Training Distinction & Official FYP Certificate.",
+      details: "Earned Anugerah Ketua Jabatan (AKJ) with Overall CGPA 3.61, Industrial Training Distinction & Official FYP Certificate.",
       highlights: ["Information Security (A+)", "OOP Java (A+)", "Database Design (A+)", "Programming Fundamentals (A+)", "Malware Analysis (A)", "Network Security (A)", "Security Audit (A)", "Computer Forensics (A-)"],
     },
     {
@@ -759,7 +759,7 @@ const PORTFOLIO_DATA = {
   strengths: [
     { icon: "⚡", title: "End-to-End Builder", text: "Architects, codes, hardens, deploys & documents complete systems solo—from Raspberry Pi ML honeypots to Laravel & ESP32 IoT." },
     { icon: "🧭", title: "Technical Leader", text: "Project Manager (5-member enterprise network team), B'LOAF NPD co-developer & SULAM Secretary for 70 students." },
-    { icon: "📈", title: "Proven Excellence", text: "Anugerah Ketua Jabatan (Diploma) + 3× Consecutive Dean's List (UiTM, rising to 3.76 GPA) + Internship Distinction." },
+    { icon: "📈", title: "Proven Excellence", text: "Anugerah Ketua Jabatan (Overall CGPA 3.61) + Multiple Dean's Lists (UiTM) + Internship Distinction." },
     { icon: "🛠️", title: "Hardware + Software", text: "Combines real IT technician hardware diagnostics & custom PC builds with modern cybersecurity, cloud & full-stack software." },
   ],
 };
