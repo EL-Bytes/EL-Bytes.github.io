@@ -22,25 +22,9 @@
     toastT = setTimeout(() => t.classList.remove("show"), 2400);
   }
 
-  // ── THEME TOGGLE (CRISP SVG SUN / MOON) ──
-  const SUN_SVG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
-  const MOON_SVG = '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-
-  const themeBtn = $("#themeToggle");
-  const initTheme =
-    document.documentElement.getAttribute("data-theme") ||
-    localStorage.getItem("msa_theme") ||
-    "dark";
-  document.documentElement.setAttribute("data-theme", initTheme);
-  if (themeBtn) {
-    themeBtn.innerHTML = initTheme === "light" ? MOON_SVG : SUN_SVG;
-    themeBtn.addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("msa_theme", next);
-      themeBtn.innerHTML = next === "light" ? MOON_SVG : SUN_SVG;
-    });
-  }
+  // ── DARK EDITORIAL MODE LOCKED ──
+  document.documentElement.setAttribute("data-theme", "dark");
+  localStorage.removeItem("msa_theme");
 
   // ── INTERACTIVE FLOATING NAVBAR (SLIDING PILL + PROGRESS BAR + MOBILE HAMBURGER) ──
   const navWrap = $("#navWrap");
