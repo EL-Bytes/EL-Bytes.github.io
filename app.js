@@ -250,8 +250,10 @@
     function updateCounter() {
       if (!counterEl || !sliderEl) return;
       if (!visible.length) { counterEl.textContent = "00 / 00"; return; }
-      const step = sliderEl.firstElementChild ? sliderEl.firstElementChild.offsetWidth + 20 : 400;
-      const idx = Math.min(visible.length - 1, Math.max(0, Math.round(sliderEl.scrollLeft / step)));
+      const maxScroll = Math.max(0, sliderEl.scrollWidth - sliderEl.clientWidth);
+      const idx = maxScroll > 0
+        ? Math.min(visible.length - 1, Math.max(0, Math.round((sliderEl.scrollLeft / maxScroll) * (visible.length - 1))))
+        : 0;
       counterEl.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(visible.length).padStart(2, "0")}`;
       if (dotsEl) $$(".slider-dot", dotsEl).forEach((d, i) => d.classList.toggle("active", i === idx));
     }
@@ -293,8 +295,9 @@
             .join("");
           $$(".slider-dot", dotsEl).forEach((d) =>
             d.addEventListener("click", () => {
-              const step = sliderEl.firstElementChild ? sliderEl.firstElementChild.offsetWidth + 20 : 400;
-              sliderEl.scrollTo({ left: Number(d.dataset.di) * step, behavior: "smooth" });
+              const maxScroll = Math.max(0, sliderEl.scrollWidth - sliderEl.clientWidth);
+              const ratio = visible.length > 1 ? Number(d.dataset.di) / (visible.length - 1) : 0;
+              sliderEl.scrollTo({ left: maxScroll * ratio, behavior: "smooth" });
             })
           );
         }
@@ -305,10 +308,20 @@
 
     sliderEl?.addEventListener("scroll", () => window.requestAnimationFrame(updateCounter));
     $("#projPrev")?.addEventListener("click", () => {
+      const maxScroll = Math.max(0, sliderEl.scrollWidth - sliderEl.clientWidth);
+      if (sliderEl.scrollLeft <= 4) {
+        sliderEl.scrollTo({ left: maxScroll, behavior: "smooth" });
+        return;
+      }
       const step = sliderEl.firstElementChild ? sliderEl.firstElementChild.offsetWidth + 20 : 400;
       sliderEl.scrollBy({ left: -step, behavior: "smooth" });
     });
     $("#projNext")?.addEventListener("click", () => {
+      const maxScroll = Math.max(0, sliderEl.scrollWidth - sliderEl.clientWidth);
+      if (sliderEl.scrollLeft >= maxScroll - 4) {
+        sliderEl.scrollTo({ left: 0, behavior: "smooth" });
+        return;
+      }
       const step = sliderEl.firstElementChild ? sliderEl.firstElementChild.offsetWidth + 20 : 400;
       sliderEl.scrollBy({ left: step, behavior: "smooth" });
     });
