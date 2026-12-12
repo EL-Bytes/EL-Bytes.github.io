@@ -8,9 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body data-page="home">
+  <canvas id="cyberCanvas" class="cyber-canvas" aria-hidden="true"></canvas>
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <!-- Sleek Sticky Frosted Glass Navbar -->
   <div class="nav-wrap" id="navWrap">
@@ -47,6 +48,7 @@
   <main id="top">
     <!-- Hero: 3-Col Centerpiece Character Stage on Desktop | Stacked Character-First on Mobile -->
     <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-stage">
           <div class="hero-left">
@@ -65,7 +67,13 @@
 
           <div class="hero-character" id="heroCharacter">
             <div class="char-aura" aria-hidden="true"></div>
+            <div class="char-pulse" aria-hidden="true"></div>
             <div class="char-ring" aria-hidden="true"></div>
+            <div class="char-ring-outer" aria-hidden="true"></div>
+            <div class="char-scan" aria-hidden="true"></div>
+            <div class="hud-chip hud-chip-tl" aria-hidden="true"><span class="hud-dot"></span>SYS // ONLINE</div>
+            <div class="hud-chip hud-chip-tr" aria-hidden="true">ML CV // 94.4%</div>
+            <div class="hud-chip hud-chip-bl" aria-hidden="true">NET // CCNA &amp; SIEM</div>
             <img src="assets/profile/hero_cutout.png" alt="Muhammad Suhail Azman" class="hero-portrait-img" />
           </div>
 
@@ -77,17 +85,17 @@
 
             <div class="hero-meta-strip">
               <div class="meta-item">
-                <strong>3.50</strong>
+                <strong data-count="3.50" data-decimals="2">3.50</strong>
                 <span>UiTM CGPA</span>
                 <small>Multiple Dean's Lists</small>
               </div>
               <div class="meta-item">
-                <strong>3.61</strong>
+                <strong data-count="3.61" data-decimals="2">3.61</strong>
                 <span>Diploma CGPA</span>
                 <small>AKJ Awardee</small>
               </div>
               <div class="meta-item">
-                <strong>15</strong>
+                <strong data-count="15" data-decimals="0">15</strong>
                 <span>Projects</span>
                 <small>Verified Builds</small>
               </div>
@@ -104,17 +112,36 @@
       </div>
     </section>
 
-    <!-- 01. About Me -->
-    <section id="about" class="about-section">
+    <!-- 01. About Me + Interactive CS Terminal -->
+    <section id="about" class="about-section reveal">
       <div class="container">
         <div class="about-grid frost">
           <div>
             <div class="kicker">01 / About Me</div>
             <h2 class="section-title">Engineering Security, Networks &amp; Real-World Software</h2>
+            <div class="about-copy" style="margin-top:14px">
+              <p>I'm a final-year <strong>Netcentric Computing</strong> student at <strong>UiTM Kampus Arau</strong> (Multiple Dean's Lists) and a Politeknik Mersing <strong>Anugerah Ketua Jabatan (AKJ)</strong> Diploma graduate in Information Security.</p>
+              <p>From deploying an interactive Raspberry Pi 5 ML Honeypot web platform (<a href="https://falsedoor.dev" target="_blank" rel="noopener" class="link-inline">falsedoor.dev</a>, <em>In Progress</em>) to architecting 3-tier Cisco healthcare networks, Laravel portals, Android/Flutter apps, and ESP32 IoT hardware, I build complete systems end-to-end—and I'm ready for Industrial Training starting <strong>1 February 2027</strong>.</p>
+            </div>
           </div>
-          <div class="about-copy">
-            <p>I'm a final-year <strong>Netcentric Computing</strong> student at <strong>UiTM Kampus Arau</strong> (Multiple Dean's Lists) and a Politeknik Mersing <strong>Anugerah Ketua Jabatan (AKJ)</strong> Diploma graduate in Information Security.</p>
-            <p>From deploying a Raspberry Pi 5 ML Honeypot &amp; SOC platform (<a href="https://falsedoor.dev" target="_blank" rel="noopener" class="link-inline">falsedoor.dev</a>) to architecting 3-tier Cisco healthcare networks, Laravel portals, Android/Flutter apps, and ESP32 IoT hardware, I build complete systems end-to-end—and I'm ready for Industrial Training starting <strong>1 February 2027</strong>.</p>
+
+          <div class="cs-terminal" aria-label="Interactive Developer Terminal">
+            <div class="term-bar">
+              <div class="term-dots"><span></span><span></span><span></span></div>
+              <span class="term-title">el@uitm-netcentric: ~ (interactive)</span>
+            </div>
+            <div class="term-body" id="termOutput"></div>
+            <div class="term-quick" id="termQuick">
+              <button type="button" class="term-chip" data-cmd="whoami">whoami</button>
+              <button type="button" class="term-chip" data-cmd="skills">skills</button>
+              <button type="button" class="term-chip" data-cmd="fyp">fyp</button>
+              <button type="button" class="term-chip" data-cmd="intern">intern</button>
+              <button type="button" class="term-chip" data-cmd="clear">clear</button>
+            </div>
+            <form class="term-input-row" id="termForm">
+              <span class="term-prompt">$</span>
+              <input type="text" id="termInput" placeholder="Type a command (help, whoami, skills, fyp, intern)..." autocomplete="off" spellcheck="false" />
+            </form>
           </div>
         </div>
       </div>
@@ -173,6 +200,10 @@
             <h2 class="section-title">Tools, Languages &amp; Platforms</h2>
             <p class="section-desc">Filter by category to inspect languages, security tools, frameworks, infrastructure, and databases.</p>
           </div>
+        </div>
+
+        <div class="marquee-wrap" aria-hidden="true">
+          <div class="marquee-track" id="stackMarquee"></div>
         </div>
 
         <div class="stack-box frost">
@@ -297,7 +328,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=9"></script>
-  <script src="app.js?v=9"></script>
+  <script src="data.js?v=11"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

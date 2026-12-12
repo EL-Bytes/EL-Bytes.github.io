@@ -219,6 +219,22 @@
       </article>`;
   }
 
+  // ── SMOOTH PANEL MORPH TRANSITION HELPER ──
+  function swapAnimated(el, renderFn, animate = true) {
+    if (!el || !animate) {
+      renderFn();
+      return;
+    }
+    el.classList.remove("panel-enter");
+    el.classList.add("panel-exit");
+    window.setTimeout(() => {
+      renderFn();
+      el.classList.remove("panel-exit");
+      void el.offsetWidth;
+      el.classList.add("panel-enter");
+    }, 150);
+  }
+
   // ── PROJECTS SLIDER (index.html) OR FULL GRID (projects.html) ──
   const sliderEl = $("#projectSlider");
   const gridEl = $("#projectsGrid");
@@ -242,12 +258,16 @@
       if (dotsEl) $$(".slider-dot", dotsEl).forEach((d, i) => d.classList.toggle("active", i === idx));
     }
 
-    function renderProjects() {
+    function renderProjects(animate = false) {
       filterWrap.innerHTML = projCats
         .map((c) => `<button class="tab-btn ${activeCat === c.key ? "active" : ""}" data-cat="${c.key}">${esc(c.label)}</button>`)
         .join("");
       $$("button", filterWrap).forEach((b) =>
-        b.addEventListener("click", () => { activeCat = b.dataset.cat; renderProjects(); })
+        b.addEventListener("click", () => {
+          if (activeCat === b.dataset.cat) return;
+          activeCat = b.dataset.cat;
+          renderProjects(true);
+        })
       );
 
       const q = searchQ.trim().toLowerCase();
@@ -261,33 +281,36 @@
       });
 
       const target = sliderEl || gridEl;
-      if (!visible.length) {
-        target.innerHTML = `<div class="frost" style="padding:28px;border-radius:14px;width:100%;color:var(--text-body)">No projects found matching "<strong>${esc(searchQ)}</strong>".</div>`;
-        updateCounter();
-        return;
-      }
-
-      target.innerHTML = visible.map((p) => projectCardHtml(p, Boolean(gridEl))).join("");
-      $$("[data-open]", target).forEach((el) =>
-        el.addEventListener("click", () => openModal(el.dataset.open))
-      );
-
-      if (sliderEl) {
-        if (dotsEl) {
-          dotsEl.innerHTML = visible
-            .map((_, i) => `<button class="slider-dot ${i === 0 ? "active" : ""}" data-di="${i}" aria-label="Slide ${i + 1}"></button>`)
-            .join("");
-          $$(".slider-dot", dotsEl).forEach((d) =>
-            d.addEventListener("click", () => {
-              const maxScroll = Math.max(0, sliderEl.scrollWidth - sliderEl.clientWidth);
-              const ratio = visible.length > 1 ? Number(d.dataset.di) / (visible.length - 1) : 0;
-              sliderEl.scrollTo({ left: maxScroll * ratio, behavior: "smooth" });
-            })
-          );
+      swapAnimated(target, () => {
+        if (!visible.length) {
+          target.innerHTML = `<div class="frost" style="padding:28px;border-radius:14px;width:100%;color:var(--text-body)">No projects found matching "<strong>${esc(searchQ)}</strong>".</div>`;
+          updateCounter();
+          return;
         }
-        sliderEl.scrollLeft = 0;
-        updateCounter();
-      }
+
+        target.innerHTML = visible.map((p) => projectCardHtml(p, Boolean(gridEl))).join("");
+        $$(".proj-card", target).forEach((c, idx) => c.style.setProperty("--stagger", `${Math.min(idx, 10) * 40}ms`));
+        $$("[data-open]", target).forEach((el) =>
+          el.addEventListener("click", () => openModal(el.dataset.open))
+        );
+
+        if (sliderEl) {
+          if (dotsEl) {
+            dotsEl.innerHTML = visible
+              .map((_, i) => `<button class="slider-dot ${i === 0 ? "active" : ""}" data-di="${i}" aria-label="Slide ${i + 1}"></button>`)
+              .join("");
+            $$(".slider-dot", dotsEl).forEach((d) =>
+              d.addEventListener("click", () => {
+                const maxScroll = Math.max(0, sliderEl.scrollWidth - sliderEl.clientWidth);
+                const ratio = visible.length > 1 ? Number(d.dataset.di) / (visible.length - 1) : 0;
+                sliderEl.scrollTo({ left: maxScroll * ratio, behavior: "smooth" });
+              })
+            );
+          }
+          sliderEl.scrollLeft = 0;
+          updateCounter();
+        }
+      }, animate);
     }
 
     sliderEl?.addEventListener("scroll", () => window.requestAnimationFrame(updateCounter));
@@ -318,27 +341,34 @@
   const compDetail = $("#compDetail");
   if (compNav && compDetail) {
     let ci = 0;
-    function renderComp() {
+    function renderComp(animate = false) {
       compNav.innerHTML = D.competencies
         .map((c, i) => `<button class="comp-nav-btn ${i === ci ? "active" : ""}" data-ci="${i}"><span>${esc(c.num)}</span>${esc(c.short)}</button>`)
         .join("");
       $$("button", compNav).forEach((b) =>
-        b.addEventListener("click", () => { ci = Number(b.dataset.ci); renderComp(); })
+        b.addEventListener("click", () => {
+          const next = Number(b.dataset.ci);
+          if (next === ci) return;
+          ci = next;
+          renderComp(true);
+        })
       );
 
       const c = D.competencies[ci];
-      compDetail.innerHTML = `
-        <div class="kicker">Domain ${esc(c.num)} of 07</div>
-        <h3>${esc(c.title)}</h3>
-        <p class="lead">${esc(c.overview)}</p>
-        <ul class="comp-list">
-          ${c.points.map((pt) => `<li>${esc(pt)}</li>`).join("")}
-        </ul>
-        <div class="tag-list" style="margin-bottom:0">
-          ${c.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
-        </div>`;
+      swapAnimated(compDetail, () => {
+        compDetail.innerHTML = `
+          <div class="kicker">Domain ${esc(c.num)} of 07</div>
+          <h3>${esc(c.title)}</h3>
+          <p class="lead">${esc(c.overview)}</p>
+          <ul class="comp-list">
+            ${c.points.map((pt, idx) => `<li style="--stagger:${idx * 55}ms">${esc(pt)}</li>`).join("")}
+          </ul>
+          <div class="tag-list" style="margin-bottom:0">
+            ${c.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
+          </div>`;
+      }, animate);
     }
-    renderComp();
+    renderComp(false);
   }
 
   // ── TECHNOLOGY STACK (index.html) ──
@@ -346,7 +376,7 @@
   const stackItems = $("#stackItems");
   if (stackTabs && stackItems) {
     let sk = "languages";
-    function renderStack() {
+    function renderStack(animate = false) {
       const all = D.techStacks.flatMap((s) => s.items);
       const tabs = D.techStacks.map((s) => ({ key: s.key, label: `${s.category} (${s.items.length})` }))
         .concat([{ key: "all", label: `All (${all.length})` }]);
@@ -355,13 +385,21 @@
         .map((t) => `<button class="tab-btn ${sk === t.key ? "active" : ""}" data-sk="${t.key}">${esc(t.label)}</button>`)
         .join("");
       $$("button", stackTabs).forEach((b) =>
-        b.addEventListener("click", () => { sk = b.dataset.sk; renderStack(); })
+        b.addEventListener("click", () => {
+          if (sk === b.dataset.sk) return;
+          sk = b.dataset.sk;
+          renderStack(true);
+        })
       );
 
       const items = sk === "all" ? all : (D.techStacks.find((s) => s.key === sk)?.items || []);
-      stackItems.innerHTML = items.map((x) => `<span class="stack-pill">${esc(x)}</span>`).join("");
+      swapAnimated(stackItems, () => {
+        stackItems.innerHTML = items
+          .map((x, idx) => `<span class="stack-pill" style="--stagger:${Math.min(idx, 18) * 22}ms">${esc(x)}</span>`)
+          .join("");
+      }, animate);
     }
-    renderStack();
+    renderStack(false);
   }
 
   // ── AWARDS & HONOURS (index.html) ──
@@ -393,55 +431,61 @@
   const jTabs = $("#journeyTabs");
   if (jContent && jTabs) {
     let jTab = "experience";
-    function renderJourney() {
+    function renderJourney(animate = false) {
       $$("button", jTabs).forEach((b) => b.classList.toggle("active", b.dataset.jtab === jTab));
 
-      if (jTab === "experience") {
-        jContent.innerHTML = `<div class="exp-grid">
-          ${D.workExperience.map((w) => `
-            <article class="exp-card frost ${w.highlight ? "highlight" : ""}">
-              <span class="exp-badge">${esc(w.badge)}</span>
-              <h3>${esc(w.role)}</h3>
-              <div class="exp-sub">${esc(w.company)} · ${esc(w.period)}</div>
-              <div class="exp-loc">${esc(w.location)}</div>
-              <ul>${w.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-            </article>`).join("")}
-        </div>`;
-      } else if (jTab === "education") {
-        jContent.innerHTML = `<div class="exp-grid">
-          ${D.education.map((e) => `
-            <article class="exp-card frost">
-              <span class="exp-badge">${esc(e.result)} · ${esc(e.period)}</span>
-              <h3>${esc(e.degree)}</h3>
-              <div class="exp-sub">${esc(e.institution)}</div>
-              <p style="font-size:0.88rem;color:var(--text-body);margin:8px 0 12px">${esc(e.details)}</p>
-              <div class="tag-list" style="margin-bottom:0">${e.highlights.map((h) => `<span class="tag">${esc(h)}</span>`).join("")}</div>
-            </article>`).join("")}
-        </div>`;
-      } else {
-        jContent.innerHTML = `
-          <div class="lang-row-grid">
-            ${D.profile.languages.map((l) => `
-              <div class="exp-card frost">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-                  <strong>${esc(l.name)}</strong>
-                  <span class="tag">${esc(l.level)}</span>
-                </div>
-                <div style="font-size:0.82rem;color:var(--text-muted);margin-top:4px">${esc(l.note)}</div>
-                <div class="lang-bar"><div style="width:${l.pct}%"></div></div>
-              </div>`).join("")}
-          </div>
-          <div class="exp-grid" style="margin-top:0">
-            ${D.strengths.map((s) => `
-              <div class="exp-card frost">
-                <h3>${esc(s.title)}</h3>
-                <p style="font-size:0.9rem;color:var(--text-body);margin:6px 0 0">${esc(s.text)}</p>
-              </div>`).join("")}
+      swapAnimated(jContent, () => {
+        if (jTab === "experience") {
+          jContent.innerHTML = `<div class="exp-grid">
+            ${D.workExperience.map((w, idx) => `
+              <article class="exp-card frost ${w.highlight ? "highlight" : ""}" style="--stagger:${idx * 65}ms">
+                <span class="exp-badge">${esc(w.badge)}</span>
+                <h3>${esc(w.role)}</h3>
+                <div class="exp-sub">${esc(w.company)} · ${esc(w.period)}</div>
+                <div class="exp-loc">${esc(w.location)}</div>
+                <ul>${w.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+              </article>`).join("")}
           </div>`;
-      }
+        } else if (jTab === "education") {
+          jContent.innerHTML = `<div class="exp-grid">
+            ${D.education.map((e, idx) => `
+              <article class="exp-card frost" style="--stagger:${idx * 65}ms">
+                <span class="exp-badge">${esc(e.result)} · ${esc(e.period)}</span>
+                <h3>${esc(e.degree)}</h3>
+                <div class="exp-sub">${esc(e.institution)}</div>
+                <p style="font-size:0.88rem;color:var(--text-body);margin:8px 0 12px">${esc(e.details)}</p>
+                <div class="tag-list" style="margin-bottom:0">${e.highlights.map((h) => `<span class="tag">${esc(h)}</span>`).join("")}</div>
+              </article>`).join("")}
+          </div>`;
+        } else {
+          jContent.innerHTML = `
+            <div class="lang-row-grid">
+              ${D.profile.languages.map((l, idx) => `
+                <div class="exp-card frost" style="--stagger:${idx * 55}ms">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                    <strong>${esc(l.name)}</strong>
+                    <span class="tag">${esc(l.level)}</span>
+                  </div>
+                  <div style="font-size:0.82rem;color:var(--text-muted);margin-top:4px">${esc(l.note)}</div>
+                  <div class="lang-bar"><div style="width:${l.pct}%"></div></div>
+                </div>`).join("")}
+            </div>
+            <div class="exp-grid" style="margin-top:0">
+              ${D.strengths.map((s, idx) => `
+                <div class="exp-card frost" style="--stagger:${(idx + 3) * 55}ms">
+                  <h3>${esc(s.title)}</h3>
+                  <p style="font-size:0.9rem;color:var(--text-body);margin:6px 0 0">${esc(s.text)}</p>
+                </div>`).join("")}
+            </div>`;
+        }
+      }, animate);
     }
-    $$("button", jTabs).forEach((b) => b.addEventListener("click", () => { jTab = b.dataset.jtab; renderJourney(); }));
-    renderJourney();
+    $$("button", jTabs).forEach((b) => b.addEventListener("click", () => {
+      if (jTab === b.dataset.jtab) return;
+      jTab = b.dataset.jtab;
+      renderJourney(true);
+    }));
+    renderJourney(false);
   }
 
   // ── COPY EMAIL BUTTONS ──
@@ -542,4 +586,218 @@
     }, { rootMargin: "-25% 0px -65% 0px" });
     sections.forEach((s) => io.observe(s));
   }
+
+  // ── INTERACTIVE CYBER MESH CANVAS ──
+  const canvas = $("#cyberCanvas");
+  if (canvas && canvas.getContext) {
+    const ctx = canvas.getContext("2d");
+    let w = 0, h = 0;
+    const isSmall = window.innerWidth < 768;
+    const count = isSmall ? 20 : 42;
+    const maxDist = isSmall ? 115 : 145;
+    const mouse = { x: -9999, y: -9999 };
+
+    function resizeCanvas() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    if (window.matchMedia("(pointer: fine)").matches) {
+      window.addEventListener("mousemove", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+    }
+
+    const nodes = Array.from({ length: count }, (_, idx) => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.42,
+      vy: (Math.random() - 0.5) * 0.42,
+      r: idx % 3 === 0 ? 2 : 1.35,
+      indigo: idx % 4 === 0,
+    }));
+
+    function drawMesh() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0 || n.x > w) n.vx *= -1;
+        if (n.y < 0 || n.y > h) n.vy *= -1;
+
+        const mdx = mouse.x - n.x;
+        const mdy = mouse.y - n.y;
+        const mDist = Math.hypot(mdx, mdy);
+        if (mDist < 170) {
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(94, 234, 212, ${(1 - mDist / 170) * 0.25})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const d = Math.hypot(n.x - m.x, n.y - m.y);
+          if (d < maxDist) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.strokeStyle = `rgba(94, 234, 212, ${(1 - d / maxDist) * 0.12})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = n.indigo ? "rgba(129, 140, 248, 0.55)" : "rgba(94, 234, 212, 0.55)";
+        ctx.fill();
+      }
+      window.requestAnimationFrame(drawMesh);
+    }
+    drawMesh();
+  }
+
+  // ── ANIMATED STAT COUNTERS ──
+  $$("[data-count]").forEach((el) => {
+    const target = parseFloat(el.dataset.count);
+    const dec = Number(el.dataset.decimals || 0);
+    const dur = 950;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(dec);
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = target.toFixed(dec);
+    }
+    requestAnimationFrame(tick);
+  });
+
+  // ── INTERACTIVE CS TERMINAL ──
+  const termOut = $("#termOutput");
+  const termForm = $("#termForm");
+  const termInput = $("#termInput");
+  if (termOut && termForm && termInput) {
+    const cmds = {
+      help: [
+        "Available commands: <strong>whoami</strong>, <strong>skills</strong>, <strong>fyp</strong>, <strong>intern</strong>, <strong>clear</strong>",
+      ],
+      whoami: [
+        "<strong>Muhammad Suhail Azman (EL)</strong> — Final-year BSc (Hons.) Netcentric Computing @ UiTM Arau",
+        "Recognition: <strong>Anugerah Ketua Jabatan (AKJ)</strong> + <strong>Multiple Dean's Lists</strong>",
+      ],
+      skills: [
+        "<strong>Security:</strong> Cowrie Honeypot, ELK/Zeek, OWASP ZAP, Metasploit, Wireshark, Nmap",
+        "<strong>Dev &amp; Cloud:</strong> Python/FastAPI, scikit-learn, Laravel/PHP, Flutter, Android, ESP32, Cloudflare",
+        "<strong>Network:</strong> Cisco IOS, Firepower 1010, Catalyst 3650, VLAN/QoS, IPsec VPN, Ubuntu 24.04",
+      ],
+      fyp: [
+        "<strong>FALSEDOOR (falsedoor.dev) [In Progress]:</strong> Raspberry Pi 5 Cowrie Honeypot + Random Forest ML (<strong>94.4% CV / 100% test</strong>) + Interactive FastAPI Web Platform (PWA).",
+      ],
+      intern: [
+        "<strong>Availability:</strong> Open for Industrial Training (CST688) starting <strong>1 February 2027</strong>.",
+        "<strong>Contact:</strong> suhaaael@outlook.com | github.com/EL-Bytes",
+      ],
+    };
+
+    function printTerm(lines, cmdText) {
+      if (cmdText) {
+        const cEl = document.createElement("div");
+        cEl.className = "term-line cmd term-anim";
+        cEl.textContent = cmdText;
+        termOut.appendChild(cEl);
+      }
+      lines.forEach((html, i) => {
+        setTimeout(() => {
+          const row = document.createElement("div");
+          row.className = "term-line term-anim";
+          row.innerHTML = html;
+          termOut.appendChild(row);
+          termOut.scrollTop = termOut.scrollHeight;
+        }, i * 110);
+      });
+      termOut.scrollTop = termOut.scrollHeight;
+    }
+
+    function runCmd(raw) {
+      const c = raw.trim().toLowerCase();
+      if (!c) return;
+      if (c === "clear") {
+        termOut.innerHTML = "";
+        return;
+      }
+      if (cmds[c]) {
+        printTerm(cmds[c], c);
+      } else {
+        printTerm([`Command not found: <strong>${esc(c)}</strong>. Try <strong>help</strong>.`], c);
+      }
+    }
+
+    printTerm(["System initialized. Click a command below or type <strong>help</strong>."], "whoami");
+    printTerm(cmds.whoami);
+
+    termForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runCmd(termInput.value);
+      termInput.value = "";
+    });
+    $$("#termQuick .term-chip").forEach((b) =>
+      b.addEventListener("click", () => runCmd(b.dataset.cmd))
+    );
+  }
+
+  // ── TECH STACK CYBER MARQUEE ──
+  const stackMarquee = $("#stackMarquee");
+  if (stackMarquee && D.techStacks) {
+    const featured = D.techStacks.flatMap((g) => g.items.slice(0, 4));
+    const pills = featured.map((t) => `<span class="marquee-pill"><strong>//</strong> ${esc(t)}</span>`).join("");
+    stackMarquee.innerHTML = pills + pills;
+  }
+
+  // ── 3D TILT, HOLOGRAPHIC CARD SHEEN & SCROLL REVEAL ──
+  if (window.matchMedia("(pointer: fine)").matches) {
+    let activeTilt = null;
+    document.addEventListener("mousemove", (e) => {
+      const card = e.target.closest?.(".proj-card, .award-row, .t-card");
+      if (activeTilt && activeTilt !== card) {
+        activeTilt.style.transform = "";
+        activeTilt = null;
+      }
+      if (!card) return;
+      activeTilt = card;
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      card.style.setProperty("--mx", `${px * 100}%`);
+      card.style.setProperty("--my", `${py * 100}%`);
+      const rx = (0.5 - py) * 6;
+      const ry = (px - 0.5) * 6;
+      card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+    });
+    document.addEventListener("mouseleave", () => {
+      if (activeTilt) {
+        activeTilt.style.transform = "";
+        activeTilt = null;
+      }
+    });
+  }
+
+  const revealTargets = $$("main section:not(.hero)");
+  revealTargets.forEach((s) => s.classList.add("reveal"));
+  const revIO = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add("in");
+        revIO.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  revealTargets.forEach((s) => revIO.observe(s));
 })();
