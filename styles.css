@@ -159,12 +159,26 @@ button { font-family: inherit; cursor: pointer; }
   align-items: center;
   gap: 9px;
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   letter-spacing: -0.015em;
   color: var(--text);
-  padding: 4px 8px 4px 4px;
+  padding: 4px 10px 4px 4px;
   border-radius: 999px;
   flex-shrink: 0;
+}
+
+.brand-text {
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 1180px) {
+  .brand-sub { display: none; }
 }
 
 .brand:hover { background: var(--surface-hover); }
@@ -1477,12 +1491,13 @@ footer {
     justify-items: center;
     row-gap: 0;
   }
-  .hero-top { padding-top: 0; }
+  .hero-top { padding-top: 0; min-width: 0; max-width: 100%; }
   .avail-note { margin: 8px auto 0; max-width: 420px; }
+  .hero-portrait { min-width: 0; max-width: 100%; }
   .hero-portrait-img { height: 295px; }
   .hero-portrait::before { width: 260px; height: 230px; }
-  .hero-meta-strip { margin: -10px 0 22px; max-width: 560px; }
-  .hero-bottom { padding-bottom: 0; width: 100%; }
+  .hero-meta-strip { margin: -10px 0 22px; max-width: 100%; width: 100%; min-width: 0; }
+  .hero-bottom { padding-bottom: 0; width: 100%; min-width: 0; max-width: 100%; }
   .hero-bio { margin: 0 auto 20px; }
   .hero-actions { justify-content: center; }
   .transcript-cards { grid-template-columns: 1fr; }
@@ -1546,11 +1561,17 @@ footer {
   .pdf-frame { height: 480px; }
 }
 
-@media (max-width: 440px) {
-  .brand span:last-child { font-size: 0.85rem; }
+@media (max-width: 460px) {
+  .navbar { gap: 6px; padding: 0 8px 0 10px; }
+  .brand { gap: 7px; padding: 3px 6px 3px 3px; }
+  .brand-text { font-size: 0.82rem; }
   .nav-actions { gap: 6px; }
-  .nav-resume-btn { padding: 6px 10px !important; font-size: 0.75rem !important; }
-  .status-line { font-size: 0.71rem; padding: 5px 11px; }
+  .nav-resume-btn { padding: 6px 9px !important; font-size: 0.73rem !important; }
+  .meta-item { padding: 10px 5px; }
+  .meta-item strong { font-size: 1.25rem; }
+  .meta-item span { font-size: 0.7rem; }
+  .meta-item small { font-size: 0.62rem; }
+  .status-line { font-size: 0.7rem; padding: 5px 10px; }
   .hero-actions .btn { flex: 1 1 calc(50% - 6px); font-size: 0.82rem; padding: 9px 12px; }
   .contact-actions .btn { flex: 1 1 calc(50% - 6px); font-size: 0.83rem; }
   .section-header { gap: 12px; }

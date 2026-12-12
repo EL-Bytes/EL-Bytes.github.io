@@ -198,7 +198,7 @@
 
   // ── SHARED PROJECT CARD MARKUP ──
   const projCats = [
-    { key: "all", label: "All (16)" },
+    { key: "all", label: `All (${D.projects.length})` },
     { key: "cybersecurity", label: "Cybersecurity" },
     { key: "web", label: "Web & Back-End" },
     { key: "mobile-iot", label: "Mobile & IoT" },
@@ -209,7 +209,7 @@
   function projectCardHtml(p, fullTitle = false) {
     const fitCls = p.coverFit === "contain-light" ? "contain-light" : "";
     const firstLink = p.links[0]
-      ? `<a href="${esc(p.links[0].url)}" target="_blank" rel="noopener" class="link-subtle">${p.links[0].type === "live" ? "Live Site ↗" : "GitHub ↗"}</a>`
+      ? `<a href="${esc(p.links[0].url)}" target="_blank" rel="noopener" class="link-subtle">${p.links[0].type === "live" ? "Live Site ↗" : p.links[0].type === "pdf" ? "Report PDF ↗" : "GitHub ↗"}</a>`
       : `<span class="link-subtle">${p.screenshots.length} ${p.screenshots.length === 1 ? "image" : "images"}</span>`;
 
     return `
@@ -462,11 +462,11 @@
     const docs = {
       degree: {
         title: "Degree Mini Transcript — UiTM Kampus Arau (CGPA 3.50)",
-        src: "assets/transcripts/DEGREE_TRANSKRIP_UITM.pdf",
+        src: "assets/transcripts/DEGREE_TRANSCRIPT.pdf",
       },
       diploma: {
         title: "Diploma Academic Transcript — Politeknik Mersing (CGPA 3.61)",
-        src: "assets/transcripts/DIPLOMA_TRANSKRIP_PMJ.pdf",
+        src: "assets/transcripts/DIPLOMA_TRANSCRIPT.pdf",
       },
     };
     function selectTranscript(key) {
