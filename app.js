@@ -593,8 +593,8 @@
     const ctx = canvas.getContext("2d");
     let w = 0, h = 0;
     const isSmall = window.innerWidth < 768;
-    const count = isSmall ? 20 : 42;
-    const maxDist = isSmall ? 115 : 145;
+    const count = isSmall ? 26 : 44;
+    const maxDist = isSmall ? 125 : 150;
     const mouse = { x: -9999, y: -9999 };
 
     function resizeCanvas() {
@@ -609,6 +609,14 @@
         mouse.x = e.clientX;
         mouse.y = e.clientY;
       });
+    } else {
+      window.addEventListener("touchstart", (e) => {
+        if (e.touches[0]) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }
+      }, { passive: true });
+      window.addEventListener("touchmove", (e) => {
+        if (e.touches[0]) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }
+      }, { passive: true });
+      window.addEventListener("touchend", () => { mouse.x = -9999; mouse.y = -9999; }, { passive: true });
     }
 
     const nodes = Array.from({ length: count }, (_, idx) => ({
@@ -648,15 +656,15 @@
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = `rgba(94, 234, 212, ${(1 - d / maxDist) * 0.12})`;
-            ctx.lineWidth = 0.7;
+            ctx.strokeStyle = `rgba(94, 234, 212, ${(1 - d / maxDist) * 0.18})`;
+            ctx.lineWidth = 0.75;
             ctx.stroke();
           }
         }
 
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = n.indigo ? "rgba(129, 140, 248, 0.55)" : "rgba(94, 234, 212, 0.55)";
+        ctx.fillStyle = n.indigo ? "rgba(129, 140, 248, 0.72)" : "rgba(94, 234, 212, 0.72)";
         ctx.fill();
       }
       window.requestAnimationFrame(drawMesh);
@@ -798,6 +806,16 @@
         revIO.unobserve(en.target);
       }
     });
-  }, { threshold: 0.08 });
+  }, { threshold: 0.01, rootMargin: "0px 0px -20px 0px" });
   revealTargets.forEach((s) => revIO.observe(s));
+
+  function revealFallback() {
+    revealTargets.forEach((s) => {
+      if (!s.classList.contains("in") && s.getBoundingClientRect().top < window.innerHeight * 0.95) {
+        s.classList.add("in");
+      }
+    });
+  }
+  window.addEventListener("scroll", revealFallback, { passive: true });
+  revealFallback();
 })();

@@ -2053,7 +2053,9 @@ main, footer {
 }
 
 @media (max-width: 960px) {
-  .hero-character { width: 100%; max-width: 360px; }
+  .cyber-canvas { opacity: 0.92; }
+  .hero { padding: 22px 0 34px; }
+  .hero-character { width: 100%; max-width: 360px; min-height: 295px; }
   .char-ring-outer { width: 270px; height: 270px; bottom: 8px; }
   .char-pulse { width: 185px; height: 185px; bottom: 52px; }
   .char-scan { width: 200px; }
@@ -2065,4 +2067,21 @@ main, footer {
   .hud-chip-tl { left: 0; top: 10px; }
   .hud-chip-tr { right: 0; top: 56px; }
   .hud-chip-bl { left: 0; bottom: 16px; }
+  .term-body { height: 150px; }
+}
+
+@media (hover: none) {
+  .proj-card::after, .award-row::after {
+    opacity: 0.55;
+    background: linear-gradient(120deg, transparent 30%, rgba(94, 234, 212, 0.08) 50%, transparent 70%);
+    background-size: 220% 220%;
+    animation: mobileHolo 6s ease-in-out infinite;
+  }
+  @keyframes mobileHolo {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .proj-card:active, .award-row:active, .btn:active, .tab-btn:active, .comp-nav-btn:active {
+    transform: scale(0.98) !important;
+  }
 }
