@@ -374,7 +374,7 @@
             <span class="award-tag">${esc(a.badge)} · ${esc(a.year)}</span>
             ${a.photo ? `<button class="link-action" style="font-size:0.8rem" data-award-photo="${i}">View booth photo →</button>` : ""}
           </div>
-          <h3>${esc(a.title)}</h3>
+          <h3>${a.titleHtml ? a.titleHtml : esc(a.title)}</h3>
           <div class="award-org">${esc(a.org)}</div>
           <p>${esc(a.summary)}</p>
         </article>`)

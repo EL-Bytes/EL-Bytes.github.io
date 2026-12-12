@@ -74,10 +74,11 @@ const PORTFOLIO_DATA = {
       badge: "COMMUNITY IMPACT",
       accent: "blue",
       icon: "🎤",
-      title: "Secretary & Presenter — SULAM UniMAP Outreach",
+      title: "Majlis Tertinggi (Secretary) — SULAM UniMAP Outreach",
+      titleHtml: "<em>Majlis Tertinggi</em> (Secretary) — SULAM UniMAP Outreach",
       org: "UiTM × Universiti Malaysia Perlis (70 Students)",
       year: "Dec 2026",
-      summary: "Co-organized and presented 'Beyond the Numbers: How Computer Science Makes Accounting Easy' covering AI modules, digital accounting security risks, and interactive Gemini & Kahoot sessions.",
+      summary: "Served in Majlis Tertinggi (Secretary) for the UiTM × UniMAP SULAM outreach program ('Beyond the Numbers: How Computer Science Makes Accounting Easy'), coordinating 70 students across AI modules, digital accounting security, and interactive Gemini & Kahoot sessions.",
     },
     {
       badge: "CREATIVE & LEADERSHIP",
