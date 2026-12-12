@@ -504,6 +504,42 @@
     );
   }
 
+  // ── DESKTOP CURSOR GLOW, CHARACTER PARALLAX & CYCLING SPECIALTY ──
+  const cursorGlow = $("#cursorGlow");
+  const heroChar = $("#heroCharacter");
+  if (window.matchMedia("(pointer: fine)").matches && (cursorGlow || heroChar)) {
+    window.addEventListener("mousemove", (e) => {
+      if (cursorGlow) {
+        cursorGlow.style.opacity = "1";
+        cursorGlow.style.left = `${e.clientX}px`;
+        cursorGlow.style.top = `${e.clientY}px`;
+      }
+      if (heroChar && window.innerWidth > 960) {
+        const rx = (e.clientX / window.innerWidth - 0.5) * 14;
+        const ry = (e.clientY / window.innerHeight - 0.5) * 10;
+        heroChar.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+      }
+    });
+  }
+
+  const rotatingTitle = $("#heroRotatingTitle");
+  if (rotatingTitle) {
+    const titles = [
+      "Cybersecurity &<br />ML Honeypot Dev",
+      "Network &amp; Cisco<br />Infrastructure Eng.",
+      "Full-Stack, Mobile<br />&amp; ESP32 IoT Builder",
+    ];
+    let tIdx = 0;
+    setInterval(() => {
+      tIdx = (tIdx + 1) % titles.length;
+      rotatingTitle.style.opacity = "0";
+      setTimeout(() => {
+        rotatingTitle.innerHTML = titles[tIdx];
+        rotatingTitle.style.opacity = "1";
+      }, 220);
+    }, 3400);
+  }
+
   // ── ACTIVE NAV SCROLL SPY (index.html only) ──
   if (document.body.dataset.page === "home") {
     const sections = $$("main section[id]");

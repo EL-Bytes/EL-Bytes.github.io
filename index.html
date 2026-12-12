@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body data-page="home">
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <!-- Sleek Sticky Frosted Glass Navbar -->
   <div class="nav-wrap" id="navWrap">
     <header class="navbar">
@@ -45,11 +46,11 @@
   </div>
 
   <main id="top">
-    <!-- Hero: Desktop = Editorial 2-Col Split | Mobile = Name -> Portrait -> 2 CGPA & 16 Projects -> Bio -->
+    <!-- Hero: 3-Col Centerpiece Character Stage on Desktop | Stacked Character-First on Mobile -->
     <section class="hero">
       <div class="container">
-        <div class="hero-grid">
-          <div class="hero-top">
+        <div class="hero-stage">
+          <div class="hero-left">
             <div class="avail-block">
               <div class="status-line">
                 <span class="status-dot"></span>
@@ -57,52 +58,93 @@
               </div>
               <p class="avail-note" id="heroAvailNote">Available to start Industrial Training on 1 February 2026 (requesting early start ahead of the official March schedule).</p>
             </div>
-            <p class="hero-kicker">Hi, I'm</p>
-            <h1>MUHAMMAD SUHAIL AZMAN</h1>
+            <p class="hero-kicker">Hello! I'm</p>
+            <h1>MUHAMMAD<br />SUHAIL AZMAN</h1>
             <p class="hero-role" id="heroRole">Netcentric Computing Student (UiTM) · Cybersecurity, Networking &amp; Full-Stack</p>
+            <p class="hero-bio" id="heroBio"></p>
           </div>
 
-          <div class="hero-portrait">
+          <div class="hero-character" id="heroCharacter">
+            <div class="char-aura" aria-hidden="true"></div>
+            <div class="char-ring" aria-hidden="true"></div>
             <img src="assets/profile/hero_cutout.png" alt="Muhammad Suhail Azman" class="hero-portrait-img" />
           </div>
 
-          <div class="hero-bottom">
-            <p class="hero-bio" id="heroBio"></p>
+          <div class="hero-right">
+            <div class="hero-specialty">
+              <span class="spec-label">A Passionate</span>
+              <div class="spec-title" id="heroRotatingTitle">Cybersecurity &amp;<br />Full-Stack Builder</div>
+            </div>
+
+            <div class="hero-meta-strip">
+              <div class="meta-item">
+                <strong>3.50</strong>
+                <span>UiTM CGPA</span>
+                <small>3× Dean's List</small>
+              </div>
+              <div class="meta-item">
+                <strong>3.61</strong>
+                <span>Diploma CGPA</span>
+                <small>AKJ Awardee</small>
+              </div>
+              <div class="meta-item">
+                <strong>15</strong>
+                <span>Projects</span>
+                <small>Verified Builds</small>
+              </div>
+            </div>
+
             <div class="hero-actions">
               <a href="projects.html" class="btn btn-primary">Explore All 15 Projects →</a>
               <a href="https://falsedoor.dev" target="_blank" rel="noopener" class="btn btn-outline">falsedoor.dev ↗</a>
               <a href="https://github.com/EL-Bytes" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
-              <a href="assets/resume/MUHAMMAD_SUHAIL_AZMAN_RESUME.docx?v=6" download class="btn btn-outline">Resume DOCX</a>
-            </div>
-          </div>
-
-          <div class="hero-meta-strip">
-            <div class="meta-item">
-              <strong>3.50</strong>
-              <span>UiTM Degree CGPA</span>
-              <small>3× Dean's List</small>
-            </div>
-            <div class="meta-item">
-              <strong>3.61</strong>
-              <span>Diploma CGPA</span>
-              <small>AKJ Awardee</small>
-            </div>
-            <div class="meta-item">
-              <strong>15</strong>
-              <span>Past Projects</span>
-              <small>Verified Screenshots</small>
+              <a href="assets/resume/MUHAMMAD_SUHAIL_AZMAN_RESUME.docx?v=7" download class="btn btn-outline">Resume DOCX</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 01. Selected Projects Horizontal Slider -->
+    <!-- 01. About Me -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="about-grid frost">
+          <div>
+            <div class="kicker">01 / About Me</div>
+            <h2 class="section-title">Engineering Security, Networks &amp; Real-World Software</h2>
+          </div>
+          <div class="about-copy">
+            <p>I'm a final-year <strong>Netcentric Computing</strong> student at <strong>UiTM Kampus Arau</strong> (CGPA <strong>3.50</strong>, 3× consecutive Dean's List) and a Politeknik Mersing <strong>Anugerah Ketua Jabatan (AKJ)</strong> Diploma graduate in Information Security (CGPA <strong>3.61</strong>).</p>
+            <p>From deploying a Raspberry Pi 5 ML Honeypot &amp; SOC platform (<a href="https://falsedoor.dev" target="_blank" rel="noopener" class="link-inline">falsedoor.dev</a>) to architecting 3-tier Cisco healthcare networks, Laravel portals, Android/Flutter apps, and ESP32 IoT hardware, I build complete systems end-to-end—and I'm ready for Industrial Training starting <strong>1 February 2026</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. What I Do (Competencies) -->
+    <section id="competencies">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="kicker">02 / What I Do</div>
+            <h2 class="section-title">Core Capabilities</h2>
+            <p class="section-desc">Seven engineering domains developed through hands-on labs, live deployments, and team leadership.</p>
+          </div>
+        </div>
+
+        <div class="comp-layout">
+          <div class="comp-nav" id="compNav"></div>
+          <div class="comp-detail frost" id="compDetail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. My Work (Selected Projects Slider) -->
     <section id="projects">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="kicker">01 / Selected Work</div>
+            <div class="kicker">03 / My Work</div>
             <h2 class="section-title">Past Projects</h2>
             <p class="section-desc">Slide through all 15 academic, security, web, mobile, and IoT builds, or open the full projects page.</p>
           </div>
@@ -123,31 +165,13 @@
       </div>
     </section>
 
-    <!-- 02. Key Competencies -->
-    <section id="competencies">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="kicker">02 / Capabilities</div>
-            <h2 class="section-title">Key Competencies</h2>
-            <p class="section-desc">Seven core engineering domains developed through hands-on labs, live deployments, and team leadership.</p>
-          </div>
-        </div>
-
-        <div class="comp-layout">
-          <div class="comp-nav" id="compNav"></div>
-          <div class="comp-detail frost" id="compDetail"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03. Technology Stack -->
+    <!-- 04. Technology Stack -->
     <section id="tech-stack">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="kicker">03 / Toolbox</div>
-            <h2 class="section-title">Technology Stack</h2>
+            <div class="kicker">04 / My Tech Stack</div>
+            <h2 class="section-title">Tools, Languages &amp; Platforms</h2>
             <p class="section-desc">Filter by category to inspect languages, security tools, frameworks, infrastructure, and databases.</p>
           </div>
         </div>
@@ -159,12 +183,12 @@
       </div>
     </section>
 
-    <!-- 04. Awards & Honours (AKJ + Dean's List) -->
+    <!-- 05. Awards & Honours (AKJ + Dean's List) -->
     <section id="awards">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="kicker">04 / Recognition</div>
+            <div class="kicker">05 / Recognition</div>
             <h2 class="section-title">Awards &amp; Honours</h2>
             <p class="section-desc">Academic excellence from Politeknik Mersing (AKJ) through UiTM Arau (3× Dean's List) and industrial training.</p>
           </div>
@@ -186,14 +210,14 @@
       </div>
     </section>
 
-    <!-- 05. Experience, Education & Languages -->
+    <!-- 06. Career & Education -->
     <section id="experience">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="kicker">05 / Background</div>
-            <h2 class="section-title">Experience &amp; Education</h2>
-            <p class="section-desc">Work history, academic transcripts, and language proficiency.</p>
+            <div class="kicker">06 / Career &amp; Education</div>
+            <h2 class="section-title">Experience &amp; Academic Journey</h2>
+            <p class="section-desc">Work history, academic milestones, and language proficiency.</p>
           </div>
         </div>
 
@@ -206,12 +230,12 @@
       </div>
     </section>
 
-    <!-- 06. Contact (No Referees) -->
+    <!-- 07. Contact (No Referees) -->
     <section id="contact">
       <div class="container">
         <div class="contact-card frost">
           <div>
-            <div class="kicker">06 / Contact</div>
+            <div class="kicker">07 / Contact</div>
             <h2>Let's Talk</h2>
             <p>Open for UiTM Industrial Training (CST688) starting <strong>1 February 2026</strong> <em>(requesting an early start ahead of the official March schedule)</em>, as well as Cybersecurity, SOC/SIEM, Networking, and Full-Stack opportunities.</p>
           </div>
